@@ -1,0 +1,129 @@
+%!TEX program = xelatex
+\documentclass[10.5pt,a4paper]{ctexart}
+
+\usepackage[top=1.4cm, bottom=1.4cm, left=1.6cm, right=1.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+
+\definecolor{linkblue}{RGB}{25, 65, 130}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  pdftitle={Resume - Kaiyuan Hu (胡开元)},
+  pdfauthor={Kaiyuan Hu}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section formatting matching academic LaTeX CV style
+\titleformat{\section}
+  {\large\bfseries\sffamily}
+  {}
+  {0em}
+  {}
+  [\vspace{-0.55em}\rule{\linewidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{0.85em}{0.45em}
+
+% Custom itemize styles
+\setlist[itemize,1]{leftmargin=1.1em, itemsep=0.25em, topsep=0.15em, parsep=0pt, label=\textbullet}
+\setlist[itemize,2]{leftmargin=1.3em, itemsep=0.15em, topsep=0.1em, parsep=0pt, label=--}
+
+\newcommand{\cvheading}[3]{%
+  \textbf{#1} \quad #2 \hfill \textit{#3}%
+}
+
+\begin{document}
+
+% ==================== HEADER ====================
+\begin{center}
+  {\LARGE\bfseries 胡开元 \quad KAIYUAN HU} \\[0.35em]
+  {\small 求职意向：教育 / 初中语文教师（宏帆石马河校区）} \\[0.4em]
+  {\small
+    \faEnvelope\ \href{mailto:karisar53h@gmail.com}{karisar53h@gmail.com} \quad
+    \faGithub\ \href{https://github.com/Minalinkasum}{GitHub: Minalinkasum} \quad
+    \faGlobe\ \href{https://minalinkasum.github.io}{minalinkasum.github.io} \quad
+    \faPhone\ (+86) 198-5718-9787 \quad
+    \faUser\ 男 · 2005.12 · 应届生
+  }
+\end{center}
+\vspace{-0.4em}
+
+% ==================== EDUCATION ====================
+\section{教育背景 \textnormal{\small EDUCATION}}
+\begin{itemize}
+  \item \cvheading{浙江大学}{汉语言文学（本科）}{2023.08 -- 至今}
+  \begin{itemize}
+    \item 学年成绩：GPA 3.86 / 4.0
+    \item 主要课程：中国文学名家名作（93），中国古代文学史（91）
+  \end{itemize}
+
+  \item \cvheading{早稻田大学（交换生）}{文化构想学部（CMS for exchange student，本科）}{2025.09 -- 2026.02}
+\end{itemize}
+
+% ==================== INTERNSHIP ====================
+\section{实习经历 \textnormal{\small INTERNSHIP EXPERIENCE}}
+\begin{itemize}
+  \item \cvheading{重庆八中宏帆中学}{语文教师（实习）}{2027.03 -- 2027.06}
+  \begin{itemize}
+    \item 承担初中语文常规课堂教学任务，紧扣新课标与统编版教材开展精读课文、文言文及古诗词鉴赏教学，独立完成教案设计、课件制作与教学反思。
+    \item 组织整本书阅读指导与专题写作训练（记叙文审题立意、细节描写与作文面批），负责日常作业、周测及阶段性试卷的全批全改与学情讲评。
+    \item 开展课后分层答疑与语文培优补差，配合初中语文备课组参与集体备课、听评课及阶段性命题与质量分析工作。
+  \end{itemize}
+
+  \item \cvheading{湖北教育出版社}{实习编辑}{2026.07 -- 2026.08}
+  \begin{itemize}
+    \item 参与并完成出版社大众文化图书及学术图书的日常编辑与审校加工，完成《赵德馨经济史论文集》《金砖国家与全球教育治理研究》《〈川音〉辑佚与研究》等书籍的初校、二校。
+  \end{itemize}
+
+  \item \cvheading{晓教育有限公司浙江分公司}{教务主管}{2025.07 -- 2026.08}
+  \begin{itemize}
+    \item 参与语文课程数据分析、课堂反馈报告撰写，以及试卷命题排版与校对工作。
+  \end{itemize}
+\end{itemize}
+
+% ==================== CAMPUS & VISITING ====================
+\section{校园与访学经历 \textnormal{\small CAMPUS \& VISITING EXPERIENCE}}
+\begin{itemize}
+  \item \cvheading{2026浙江大学文学院新加坡-马来西亚暑期访学项目}{项目成员}{2026.07 -- 2026.08}
+  \begin{itemize}
+    \item 以新加坡国立大学、南洋理工大学深度访学为核心，依托两校优质学术资源，搭建中文系学子与国际前沿中文研究、跨文化学术视野的对话桥梁。
+  \end{itemize}
+
+  \item \cvheading{浙江大学丹青学生会}{干事}{2024.09 -- 至今}
+  \begin{itemize}
+    \item 负责学园迎新音乐节、十佳歌手、美育周、游园会等多项文艺活动的策划与实施，使用 Word、Excel 完成数据统计、方案设计与财务报表报销，负责公众号推文编辑、审核及活动现场协调。
+  \end{itemize}
+
+  \item \cvheading{“浙里启辰”回访母校宣讲活动}{组长}{2024.01 -- 2025.01}
+  \begin{itemize}
+    \item 担任组长，统筹宣讲工作、整理宣讲文档、撰写经验总结，并获聘荆门市东宝区“校园招才大使”。
+  \end{itemize}
+
+  \item \cvheading{浙江大学吉他协会}{琴艺部干事}{2023.09 -- 至今}
+  \begin{itemize}
+    \item 参与浙大吉协艺术表演活动的演出、策划、信息收集及活动文案创作编排。
+  \end{itemize}
+\end{itemize}
+
+% ==================== HONORS ====================
+\section{荣誉证书 \textnormal{\small HONORS \& AWARDS}}
+\begin{itemize}
+  \item 第十六届全国大学生数学竞赛（CMC）浙江省三等奖 \hfill \textit{2024.11}
+  \item 浙江大学礼仪大赛三等奖 \hfill \textit{2025.05}
+  \item 浙大丹青学生会“部门之星” \hfill \textit{2025.02}
+  \item 浙江大学军训二等嘉奖 \hfill \textit{2023.09}
+\end{itemize}
+
+% ==================== SKILLS ====================
+\section{资格证书与语言能力 \textnormal{\small CERTIFICATIONS \& SKILLS}}
+\begin{itemize}
+  \item \textbf{教师资格证}：已通过笔试 \quad|\quad \textbf{普通话水平}：二级甲等
+  \item \textbf{英语能力}：CET-4（638），CET-6（541），IELTS（7.5）
+\end{itemize}
+
+\end{document}
