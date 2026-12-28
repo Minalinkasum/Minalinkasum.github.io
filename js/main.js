@@ -379,4 +379,107 @@
       }
     }, 500);
   }
+
+  /* ==================== 8. 虹咲学园 13 人跨页伴读挂件 ==================== */
+  var nijiMembers = [
+    { id: '01', name: '高咲侑', color: '#444444', line: '大家闪闪发光的梦想，就由我来应援！' },
+    { id: '02', name: '上原步梦', color: '#ed7d95', line: '一步一步地，和大家一起向前迈进吧♪' },
+    { id: '03', name: '中须霞', color: '#e7d600', line: '欢迎来到世界第一可爱的 Kasumiland！L-O-V-E かすみん！' },
+    { id: '04', name: '樱坂雫', color: '#01b7ed', line: '今天也来细细品味文字与戏剧的魅力吧。' },
+    { id: '05', name: '朝香果林', color: '#485ec6', line: '迷路也没关系，顺着自己的节奏走下去。' },
+    { id: '06', name: '宫下爱', color: '#ff5800', line: '开心最重要！读累了就伸个懒腰吧～' },
+    { id: '07', name: '近江彼方', color: '#a664a0', line: '慢慢读也没关系哦……困了记得小睡一会儿zzZ' },
+    { id: '08', name: '优木雪菜', color: '#d81c2f', line: '全力奔跑的「喜欢」，一定能跨越山海！CHASE!' },
+    { id: '09', name: '艾玛·维尔德', color: '#84c36e', line: '像晴朗午后的微风一样，放松心情看看文章吧。' },
+    { id: '10', name: '天王寺璃奈', color: '#9ca5b9', line: '璃奈酱板：(^o^) 正在和你建立信号连接。' },
+    { id: '11', name: '三船栞子', color: '#37b484', line: '治学与修身皆须笃实，请静心阅览本篇笔记。' },
+    { id: '12', name: '米娅·泰勒', color: '#a9a898', line: 'Hey, this page actually has a pretty good rhythm.' },
+    { id: '13', name: '钟岚珠', color: '#f8c8c4', line: '最棒的舞台和最精彩的文章，岚珠全都认可！' }
+  ];
+
+  var nijiDock = document.getElementById('niji-dock');
+  var nijiSticker = document.getElementById('niji-sticker');
+  var nijiStandee = document.getElementById('niji-standee');
+  var nijiBadge = document.getElementById('niji-badge');
+  var nijiBubble = document.getElementById('niji-bubble');
+  var nijiBtn = document.getElementById('niji-figure-btn');
+  var nijiClose = document.getElementById('niji-close');
+  var nijiWake = document.getElementById('niji-wake');
+  var nijiTimer = null;
+
+  function pickMemberIndexByPath() {
+    var p = decodeURIComponent(window.location.pathname || '/');
+    if (p === '/' || p === '/index.html') return 2; // 中须霞
+    if (p.indexOf('/about') === 0) return 0;         // 高咲侑
+    if (p.indexOf('/archives') === 0) return 3;      // 樱坂雫
+    if (p.indexOf('/contact') === 0) return 9;       // 天王寺璃奈
+    if (p.indexOf('2026随笔合集') !== -1) return 7;  // 优木雪菜
+    if (p.indexOf('汉语与古代文化') !== -1) return 10; // 三船栞子
+    if (p.indexOf('ancient-literature') !== -1) return 1; // 上原步梦
+    if (p.indexOf('modern-literature') !== -1) return 4;  // 朝香果林
+    if (p.indexOf('world-literature') !== -1) return 11;  // 米娅
+    if (p.indexOf('literary-theory') !== -1) return 8;    // 艾玛
+    if (p.indexOf('linguistics-philology') !== -1) return 6; // 近江彼方
+    var hash = 0;
+    for (var i = 0; i < p.length; i++) {
+      hash = ((hash << 5) - hash + p.charCodeAt(i)) | 0;
+    }
+    return Math.abs(hash) % nijiMembers.length;
+  }
+
+  var currentNijiIdx = pickMemberIndexByPath();
+
+  function renderNiji(idx, showLine) {
+    if (!nijiDock) return;
+    var m = nijiMembers[idx % nijiMembers.length];
+    if (nijiSticker) {
+      nijiSticker.src = '/img/niji/c' + m.id + 's.png';
+      nijiSticker.alt = m.name;
+    }
+    if (nijiStandee) {
+      nijiStandee.src = '/img/niji/c' + m.id + '.png';
+      nijiStandee.alt = m.name;
+    }
+    if (nijiBadge) {
+      nijiBadge.textContent = m.name;
+      nijiBadge.style.setProperty('--niji-color', m.color);
+    }
+    if (showLine && nijiBubble && !document.body.classList.contains('niji-hidden')) {
+      nijiBubble.textContent = m.line;
+      nijiBubble.classList.add('is-visible');
+      if (nijiTimer) clearTimeout(nijiTimer);
+      nijiTimer = setTimeout(function () {
+        nijiBubble.classList.remove('is-visible');
+      }, 4200);
+    }
+  }
+
+  try {
+    if (localStorage.getItem('kasumiland-niji-hidden') === '1') {
+      document.body.classList.add('niji-hidden');
+    }
+  } catch (e) {}
+
+  if (nijiDock) {
+    renderNiji(currentNijiIdx, false);
+    if (nijiBtn) {
+      nijiBtn.addEventListener('click', function () {
+        currentNijiIdx = (currentNijiIdx + 1) % nijiMembers.length;
+        renderNiji(currentNijiIdx, true);
+      });
+    }
+    if (nijiClose) {
+      nijiClose.addEventListener('click', function () {
+        document.body.classList.add('niji-hidden');
+        try { localStorage.setItem('kasumiland-niji-hidden', '1'); } catch (e) {}
+      });
+    }
+    if (nijiWake) {
+      nijiWake.addEventListener('click', function () {
+        document.body.classList.remove('niji-hidden');
+        try { localStorage.setItem('kasumiland-niji-hidden', '0'); } catch (e) {}
+        renderNiji(currentNijiIdx, true);
+      });
+    }
+  }
 })();

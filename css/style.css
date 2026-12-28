@@ -193,9 +193,9 @@ html[data-theme="dark"] #snow-canvas {
 }
 
 .header-inner {
-  max-width: 1120px;
+  max-width: 1340px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 12px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -313,14 +313,14 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 .site-container {
   position: relative;
   z-index: 2;
-  max-width: 1120px;
+  max-width: 1340px;
   margin: 0 auto;
-  padding: 36px 24px 64px;
+  padding: 36px 28px 68px;
 }
 
 .home-layout {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 290px minmax(0, 1fr);
   gap: 36px;
   align-items: start;
 }
@@ -582,7 +582,7 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 .post-card-title {
   margin: 0 0 10px;
   font-family: var(--font-heiti);
-  font-size: 1.34rem;
+  font-size: 1.44rem;
   font-weight: 700;
   line-height: 1.44;
 }
@@ -598,8 +598,8 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 .post-card-excerpt {
   margin: 0 0 14px;
   color: var(--ink-soft);
-  font-size: 0.96rem;
-  line-height: 1.78;
+  font-size: 1.03rem;
+  line-height: 1.82;
 }
 
 .read-more-link {
@@ -655,18 +655,18 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 }
 
 /* ==========================================================================
-   Article & Page Reading View
+   Article & Page Reading View (左目录 + 右加宽正文)
    ========================================================================== */
 .article-layout {
   display: grid;
-  grid-template-columns: minmax(0, 780px);
+  grid-template-columns: minmax(0, 960px);
   justify-content: center;
   gap: 32px;
   align-items: start;
 }
 
 .article-layout.has-toc {
-  grid-template-columns: minmax(0, 760px) 240px;
+  grid-template-columns: 260px minmax(0, 980px);
 }
 
 .article-paper {
@@ -675,7 +675,7 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 44px 52px;
+  padding: 46px 56px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -699,7 +699,7 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 .article-title {
   margin: 0 0 14px;
   font-family: var(--font-heiti);
-  font-size: 1.92rem;
+  font-size: 2.05rem;
   font-weight: 700;
   line-height: 1.38;
   letter-spacing: 0.01em;
@@ -712,11 +712,11 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
   gap: 8px;
 }
 
-/* Markdown Typography: 标题黑体、正文宋体、引用仿宋 */
+/* Markdown Typography: 标题黑体、正文宋体、引用仿宋（加大字号提升舒适度） */
 .markdown-body {
   font-family: var(--font-songti);
-  font-size: 1.04rem;
-  line-height: 1.92;
+  font-size: 1.13rem;
+  line-height: 1.96;
   color: var(--ink);
   word-break: break-word;
 }
@@ -728,31 +728,31 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
   font-family: var(--font-heiti);
   color: var(--ink);
   font-weight: 700;
-  line-height: 1.42;
+  line-height: 1.44;
   scroll-margin-top: 84px;
 }
 
 .markdown-body h2 {
-  font-size: 1.38rem;
+  font-size: 1.52rem;
   margin: 2.2em 0 0.85em;
   padding-bottom: 0.35em;
   border-bottom: 1px solid var(--border);
 }
 
 .markdown-body h3 {
-  font-size: 1.15rem;
+  font-size: 1.26rem;
   margin: 1.7em 0 0.65em;
   color: var(--accent);
 }
 
 .markdown-body h4 {
-  font-size: 1.04rem;
+  font-size: 1.12rem;
   margin: 1.35em 0 0.55em;
   color: var(--ink);
 }
 
 .markdown-body h5 {
-  font-size: 0.98rem;
+  font-size: 1.04rem;
   margin: 1.1em 0 0.45em;
   color: var(--ink-soft);
 }
@@ -831,15 +831,15 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 }
 
 .markdown-body blockquote {
-  margin: 1.4em 0;
-  padding: 14px 20px;
+  margin: 1.45em 0;
+  padding: 15px 22px;
   background: var(--quote-bg);
   border-left: 3.5px solid var(--accent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   color: var(--ink-soft);
   font-family: var(--font-fangsong);
-  font-size: 1rem;
-  line-height: 1.85;
+  font-size: 1.07rem;
+  line-height: 1.88;
 }
 
 .markdown-body blockquote p:last-child {
@@ -1014,10 +1014,10 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 }
 
 .toc-body {
-  max-height: calc(100vh - 200px);
+  max-height: calc(100vh - 300px);
   overflow-y: auto;
-  font-size: 0.83rem;
-  line-height: 1.55;
+  font-size: 0.84rem;
+  line-height: 1.58;
 }
 
 .toc-body.is-collapsed {
@@ -1409,9 +1409,167 @@ body.l2d-hidden .l2d-wake {
 }
 
 /* ==========================================================================
+   虹咲学园成员左下角伴读挂件 & 四周点缀
+   ========================================================================== */
+.niji-dock {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 820;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: var(--font-heiti);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.niji-hidden .niji-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+}
+
+.niji-bubble {
+  max-width: 210px;
+  padding: 8px 12px;
+  border-radius: 12px 12px 12px 2px;
+  background: var(--paper-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.niji-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.niji-figure-btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease;
+}
+
+.niji-figure-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.niji-sticker {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.16));
+  animation: nijiFloat 4.2s ease-in-out infinite;
+}
+
+.niji-standee {
+  display: none;
+}
+
+@media (min-width: 1480px) {
+  .niji-sticker {
+    display: none;
+  }
+  .niji-standee {
+    display: block;
+    height: 210px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.18));
+    animation: nijiFloat 4.5s ease-in-out infinite;
+  }
+}
+
+@keyframes nijiFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.niji-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 10px;
+  border-radius: 999px;
+  background: var(--paper-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.niji-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.niji-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--niji-color, #e7d600);
+  display: inline-block;
+}
+
+.niji-close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.niji-close:hover {
+  color: var(--accent);
+}
+
+.niji-wake {
+  position: fixed;
+  left: 16px;
+  bottom: 20px;
+  z-index: 820;
+  display: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-heiti);
+  font-size: 0.78rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+body.niji-hidden .niji-wake {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ==========================================================================
    Responsive Design
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .home-layout {
     grid-template-columns: 1fr;
   }
@@ -1426,7 +1584,11 @@ body.l2d-hidden .l2d-wake {
 
   .toc-sidebar {
     position: static;
-    order: -1;
+  }
+
+  .niji-dock,
+  .niji-wake {
+    display: none !important;
   }
 }
 
