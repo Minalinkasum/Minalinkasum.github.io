@@ -347,7 +347,7 @@
   if (l2dSay) {
     l2dSay.addEventListener('click', function (e) {
       e.stopPropagation();
-      sayRandomQuote();
+      triggerKasumiReaction(true);
     });
   }
   if (l2dTheme) {
@@ -374,16 +374,131 @@
     });
   }
 
-  // 初次进入页面轻声问候，并为「中须霞 × 课桌」轻量看板娘绑定点击弹跳与台词互动
+  // 「中须霞 × 课桌」轻量看板娘：空闲预加载三组表情与肢体差分，点击即时触发对应动作与台词
   var kasumiDeskBtn = document.getElementById('kasumi-desk-btn');
+  var kasumiDeskImg = document.getElementById('kasumi-desk-img');
+  var kasumiDefaultSrc = '/img/kasumi-desk.png';
+  var kasumiPoses = [
+    {
+      key: 'wink',
+      src: '/img/kasumi-desk-wink.png',
+      anim: 'anim-wink',
+      lines: [
+        'L-O-V-E かすみん！眨眼一击，今天也要元气满满哦♪',
+        'とっておきの笑顔で Wonderhoy! 哼哼，是不是很可爱？',
+        '点到霞霞啦～要不要顺便看看最新的随笔或课程笔记？'
+      ]
+    },
+    {
+      key: 'pout',
+      src: '/img/kasumi-desk-pout.png',
+      anim: 'anim-pout',
+      lines: [
+        'むーっ！不许一直戳霞霞啦，人家在认真看笔记呢！',
+        '喂——不要叫我霞霞子！是世界第一可爱的かすみん！',
+        '看累了长文就老老实实休息一下嘛，真是拿你没办法。'
+      ]
+    },
+    {
+      key: 'happy',
+      src: '/img/kasumi-desk-happy.png',
+      anim: 'anim-happy',
+      lines: [
+        '欸嘿嘿，你能常来 Kasumiland 逛逛，霞霞超级开心的♪',
+        'Neo Sky, Neo Map！雨过天晴后一定会遇见彩虹的！',
+        '慢慢走，欣赏啊！每一篇文字都藏着闪闪发光的回忆呢。'
+      ]
+    }
+  ];
+  var kasumiPoseIdx = -1;
+  var kasumiResetTimer = null;
+  var kasumiAnimTimer = null;
+  var kasumiReactionToken = 0;
+  var kasumiPreloadCache = {};
+
+  function preloadKasumiPoses() {
+    if (window.innerWidth <= 720) return;
+    kasumiPoses.forEach(function (pose) {
+      if (kasumiPreloadCache[pose.key]) return;
+      var img = new Image();
+      img.decoding = 'async';
+      img.src = pose.src;
+      if (img.decode) {
+        img.decode().catch(function () {});
+      }
+      kasumiPreloadCache[pose.key] = img;
+    });
+  }
+
+  function clearKasumiAnimClasses() {
+    if (!kasumiDeskBtn) return;
+    kasumiDeskBtn.classList.remove('is-bouncing', 'anim-wink', 'anim-pout', 'anim-happy', 'is-reacting');
+  }
+
+  function triggerKasumiReaction(useSiteQuote) {
+    if (!kasumiDeskBtn || !kasumiDeskImg) {
+      sayRandomQuote();
+      return;
+    }
+    var token = ++kasumiReactionToken;
+    kasumiPoseIdx = (kasumiPoseIdx + 1) % kasumiPoses.length;
+    var pose = kasumiPoses[kasumiPoseIdx];
+    var cached = kasumiPreloadCache[pose.key];
+    var msg = useSiteQuote
+      ? quotes[Math.floor(Math.random() * quotes.length)]
+      : pose.lines[Math.floor(Math.random() * pose.lines.length)];
+
+    var applied = false;
+    function applyPose() {
+      if (applied || token !== kasumiReactionToken) return;
+      applied = true;
+      kasumiDeskImg.src = pose.src;
+      kasumiDeskImg.setAttribute('data-pose', pose.key);
+      clearKasumiAnimClasses();
+      void kasumiDeskBtn.offsetWidth;
+      kasumiDeskBtn.classList.add(pose.anim, 'is-reacting');
+      showL2dMessage(msg, 4600);
+
+      if (kasumiAnimTimer) clearTimeout(kasumiAnimTimer);
+      kasumiAnimTimer = setTimeout(function () {
+        if (kasumiDeskBtn) kasumiDeskBtn.classList.remove('anim-wink', 'anim-pout', 'anim-happy');
+      }, 560);
+
+      if (kasumiResetTimer) clearTimeout(kasumiResetTimer);
+      kasumiResetTimer = setTimeout(function () {
+        if (token !== kasumiReactionToken) return;
+        kasumiDeskImg.src = kasumiDefaultSrc;
+        kasumiDeskImg.setAttribute('data-pose', 'default');
+        clearKasumiAnimClasses();
+      }, 3000);
+    }
+
+    if (cached && cached.complete && cached.naturalWidth > 0) {
+      applyPose();
+    } else {
+      var loader = cached || new Image();
+      kasumiPreloadCache[pose.key] = loader;
+      loader.onload = applyPose;
+      loader.onerror = applyPose;
+      if (!loader.src) loader.src = pose.src;
+      if (loader.complete && loader.naturalWidth > 0) applyPose();
+    }
+  }
+
   if (kasumiDeskBtn) {
     kasumiDeskBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      kasumiDeskBtn.classList.remove('is-bouncing');
-      void kasumiDeskBtn.offsetWidth;
-      kasumiDeskBtn.classList.add('is-bouncing');
-      sayRandomQuote();
+      triggerKasumiReaction(false);
     });
+  }
+
+  // 首屏渲染完成后在浏览器空闲时静默预加载三组差分，零首屏加载负担
+  if (kasumiDeskImg && window.innerWidth > 720) {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(preloadKasumiPoses, { timeout: 2200 });
+    } else {
+      setTimeout(preloadKasumiPoses, 1200);
+    }
   }
 
   if (l2dBubble && window.innerWidth > 720) {
@@ -421,8 +536,11 @@
     {
       id: '04', name: '樱坂雫', color: '#01b7ed',
       lines: [
-        '今天也来细细品味文字与戏剧的魅力吧。',
-        '每一篇归档，都是演给未来自己看的一幕剧。'
+        '欢迎来到 Kasumiland！今天也来细细品味文字与戏剧的魅力吧。',
+        '每一篇随笔与归档，都是演给未来自己看的一幕剧。',
+        '小霞在右下角干劲十足呢，我也在这里陪你慢慢读吧♪',
+        '从文学史到旅途随记，翻开下一页就能遇见新的风景。',
+        '轻点一下我，也可以把同好会的其他伙伴请出来一起伴读哦♪'
       ]
     },
     {
@@ -523,9 +641,9 @@
 
   function pickMemberIndexByPath() {
     var p = decodeURIComponent(window.location.pathname || '/');
-    if (p === '/' || p === '/index.html') return 2; // 中须霞
+    if (p === '/' || p === '/index.html') return 3; // 樱坂雫（首页默认，与右下角中须霞呼应）
     if (p.indexOf('/about') === 0) return 0;         // 高咲侑
-    if (p.indexOf('/archives') === 0) return 3;      // 樱坂雫
+    if (p.indexOf('/archives') === 0) return 2;      // 中须霞（归档页）
     if (p.indexOf('/contact') === 0) return 9;       // 天王寺璃奈
     if (p.indexOf('2026随笔合集') !== -1) return 7;  // 优木雪菜
     if (p.indexOf('汉语与古代文化') !== -1) return 10; // 三船栞子
