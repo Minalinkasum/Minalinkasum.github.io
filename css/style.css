@@ -6,9 +6,9 @@
 :root {
   --bg: #f6efe0;              /* 温润淡米黄纸本底色 */
   --bg-subtle: #ede3cf;
-  --paper: rgba(253, 250, 242, 0.87);
+  --paper: rgba(253, 250, 242, 0.92);
   --paper-solid: #fdfaf2;
-  --paper-glass: rgba(252, 248, 238, 0.84);
+  --paper-glass: rgba(252, 248, 238, 0.92);
   --ink: #232220;
   --ink-soft: #4c4a45;
   --muted: #78746c;
@@ -37,9 +37,9 @@
 html[data-theme="dark"] {
   --bg: #16181c;              /* 沉稳深炭灰底色 */
   --bg-subtle: #20232a;
-  --paper: rgba(27, 30, 36, 0.85);
+  --paper: rgba(27, 30, 36, 0.9);
   --paper-solid: #1b1e24;
-  --paper-glass: rgba(24, 27, 32, 0.84);
+  --paper-glass: rgba(24, 27, 32, 0.9);
   --ink: #f1eee8;
   --ink-soft: #cfccc4;
   --muted: #9899a1;
@@ -336,8 +336,6 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 .profile-card,
 .sidebar-tags-card {
   background: var(--paper);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 26px 22px;
@@ -522,20 +520,20 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 }
 
 .post-card {
+  position: relative;
   background: var(--paper);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 26px 30px;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), border-color 0.12s ease, background-color 0.12s ease;
+  will-change: transform;
 }
 
 .post-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
+  border-color: var(--accent);
+  background: var(--paper-solid);
 }
 
 .post-card.is-preface {
@@ -671,8 +669,6 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 
 .article-paper {
   background: var(--paper);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 46px 56px;
@@ -983,8 +979,6 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 
 .toc-card {
   background: var(--paper);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 16px 18px;
@@ -1271,32 +1265,69 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 }
 
 /* ==========================================================================
-   Live2D Optimization Layer & Back-to-top
+   原创超轻量「中须霞 × 课桌」右下角看板娘 & Back-to-top
    ========================================================================== */
-#live2d-widget {
-  transition: opacity 0.28s ease, transform 0.28s ease;
-  pointer-events: auto !important;
-}
-
-body.l2d-hidden #live2d-widget,
 body.l2d-hidden .l2d-enhance {
   opacity: 0 !important;
   pointer-events: none !important;
-  transform: translateY(16px);
+  transform: translateY(18px);
 }
 
 .l2d-enhance {
   position: fixed;
-  right: 18px;
-  bottom: 286px;
-  z-index: 100002;
+  right: 16px;
+  bottom: 0;
+  z-index: 950;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
   pointer-events: none;
   font-family: var(--font-heiti);
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.kasumi-desk-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  display: block;
+  line-height: 0;
+  transform-origin: center bottom;
+  transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.kasumi-desk-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.kasumi-desk-btn.is-bouncing {
+  animation: kasumiBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kasumi-desk-img {
+  width: 166px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 16px rgba(35, 34, 32, 0.16));
+  animation: kasumiBreath 4.6s ease-in-out infinite;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@keyframes kasumiBreath {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2.5px) scaleY(1.008); }
+}
+
+@keyframes kasumiBounce {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-9px) scale(1.04, 0.98); }
+  70% { transform: translateY(1px) scale(0.99, 1.01); }
+  100% { transform: translateY(0) scale(1); }
 }
 
 .l2d-bubble {
@@ -1379,14 +1410,14 @@ body.l2d-hidden .l2d-wake {
 
 .back-to-top {
   position: fixed;
-  right: 20px;
-  bottom: 24px;
+  right: 192px;
+  bottom: 20px;
   z-index: 900;
   width: 38px;
   height: 38px;
   border-radius: 50%;
   border: 1px solid var(--border);
-  background: var(--paper);
+  background: var(--paper-solid);
   color: var(--ink-soft);
   font-size: 16px;
   cursor: pointer;
@@ -1394,7 +1425,11 @@ body.l2d-hidden .l2d-wake {
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
-  transition: all 0.22s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, right 0.22s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body.l2d-hidden .back-to-top {
+  right: 20px;
 }
 
 .back-to-top.is-visible {

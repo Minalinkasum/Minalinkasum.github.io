@@ -374,24 +374,22 @@
     });
   }
 
-  // 初次进入页面轻声问候，并为 live2d 画布绑定点击台词互动
+  // 初次进入页面轻声问候，并为「中须霞 × 课桌」轻量看板娘绑定点击弹跳与台词互动
+  var kasumiDeskBtn = document.getElementById('kasumi-desk-btn');
+  if (kasumiDeskBtn) {
+    kasumiDeskBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      kasumiDeskBtn.classList.remove('is-bouncing');
+      void kasumiDeskBtn.offsetWidth;
+      kasumiDeskBtn.classList.add('is-bouncing');
+      sayRandomQuote();
+    });
+  }
+
   if (l2dBubble && window.innerWidth > 720) {
     setTimeout(function () {
       showL2dMessage(getTimeGreeting(), 5200);
-    }, 1400);
-
-    var attachAttempts = 0;
-    var attachTimer = setInterval(function () {
-      var canvas = document.getElementById('live2dcanvas');
-      attachAttempts++;
-      if (canvas) {
-        canvas.style.cursor = 'pointer';
-        canvas.addEventListener('click', sayRandomQuote);
-        clearInterval(attachTimer);
-      } else if (attachAttempts > 20) {
-        clearInterval(attachTimer);
-      }
-    }, 500);
+    }, 900);
   }
 
   /* ==================== 8. 虹咲学园 13 人跨页伴读挂件（预加载 + 图文同步 + 入站随机台词） ==================== */
