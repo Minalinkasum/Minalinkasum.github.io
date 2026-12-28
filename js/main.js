@@ -1,0 +1,382 @@
+(function () {
+  'use strict';
+
+  var cfg = window.KASUMILAND_CONFIG || {};
+
+  /* ==================== 1. 昼夜色彩模式切换 ==================== */
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function setTheme(next) {
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('kasumiland-theme', next);
+    } catch (e) {}
+    if (next === 'dark') {
+      startSnow();
+    } else {
+      stopSnow();
+    }
+  }
+
+  function toggleTheme() {
+    var next = getTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    showL2dMessage(
+      next === 'dark'
+        ? '已切换至「冬夜初雪」模式——Snow Halation 暖橙夜色亮起。'
+        : '已切换至「台场晴空」模式——Neo Sky, Neo Map！'
+    );
+  }
+
+  var themeToggleBtn = document.getElementById('theme-toggle');
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', toggleTheme);
+  }
+
+  /* ==================== 2. 移动端导航抽屉 ==================== */
+  var navToggle = document.getElementById('nav-toggle');
+  var siteNav = document.getElementById('site-nav');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', function () {
+      var open = siteNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ==================== 3. 冬夜初雪 Canvas 粒子 ==================== */
+  var snowCanvas = document.getElementById('snow-canvas');
+  var snowRaf = null;
+  var flakes = [];
+
+  function initFlakes(w, h) {
+    var count = Math.min(64, Math.max(32, Math.floor(w / 24)));
+    flakes = [];
+    for (var i = 0; i < count; i++) {
+      flakes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.4 + 1.2,
+        vy: Math.random() * 0.65 + 0.3,
+        vx: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.45 + 0.4
+      });
+    }
+  }
+
+  function startSnow() {
+    if (!snowCanvas || snowRaf) return;
+    var ctx = snowCanvas.getContext('2d');
+    if (!ctx) return;
+
+    function resize() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      if (!flakes.length) initFlakes(snowCanvas.width, snowCanvas.height);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function draw() {
+      if (getTheme() !== 'dark') {
+        stopSnow();
+        return;
+      }
+      var w = snowCanvas.width;
+      var h = snowCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 245, 228, ' + f.alpha + ')';
+        ctx.fill();
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.01) * 0.18;
+        if (f.y > h + 6) {
+          f.y = -6;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+      }
+      snowRaf = requestAnimationFrame(draw);
+    }
+    snowRaf = requestAnimationFrame(draw);
+  }
+
+  function stopSnow() {
+    if (snowRaf) {
+      cancelAnimationFrame(snowRaf);
+      snowRaf = null;
+    }
+    if (snowCanvas) {
+      var ctx = snowCanvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    }
+  }
+
+  if (getTheme() === 'dark') {
+    startSnow();
+  }
+
+  /* ==================== 4. 阅读进度条 & 回到顶部 ==================== */
+  var progressBar = document.getElementById('reading-progress');
+  var backToTop = document.getElementById('back-to-top');
+
+  function onScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      progressBar.style.width = pct + '%';
+    }
+    if (backToTop) {
+      if (scrollTop > 320) {
+        backToTop.classList.add('is-visible');
+      } else {
+        backToTop.classList.remove('is-visible');
+      }
+    }
+    highlightActiveToc();
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (backToTop) {
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ==================== 5. TOC 折叠与滚动高亮 ==================== */
+  var tocCollapseBtn = document.getElementById('toc-collapse-btn');
+  var tocBody = document.getElementById('toc-body');
+  if (tocCollapseBtn && tocBody) {
+    tocCollapseBtn.addEventListener('click', function () {
+      var collapsed = tocBody.classList.toggle('is-collapsed');
+      tocCollapseBtn.textContent = collapsed ? '展开' : '收起';
+    });
+  }
+
+  var tocLinks = tocBody ? Array.prototype.slice.call(tocBody.querySelectorAll('a')) : [];
+  var headingEls = tocLinks
+    .map(function (a) {
+      var id = decodeURIComponent((a.getAttribute('href') || '').replace(/^#/, ''));
+      return id ? document.getElementById(id) : null;
+    });
+
+  function highlightActiveToc() {
+    if (!tocLinks.length) return;
+    var activeIdx = 0;
+    for (var i = 0; i < headingEls.length; i++) {
+      var el = headingEls[i];
+      if (el && el.getBoundingClientRect().top <= 120) {
+        activeIdx = i;
+      }
+    }
+    for (var j = 0; j < tocLinks.length; j++) {
+      if (j === activeIdx) {
+        tocLinks[j].classList.add('is-active');
+      } else {
+        tocLinks[j].classList.remove('is-active');
+      }
+    }
+  }
+  highlightActiveToc();
+
+  /* ==================== 6. 站内搜索弹窗 (search.xml) ==================== */
+  var searchModal = document.getElementById('search-modal');
+  var searchTrigger = document.getElementById('search-trigger');
+  var searchBackdrop = document.getElementById('search-backdrop');
+  var searchClose = document.getElementById('search-close');
+  var searchInput = document.getElementById('search-input');
+  var searchResults = document.getElementById('search-results');
+  var searchCache = null;
+
+  function loadSearchData() {
+    if (searchCache) return Promise.resolve(searchCache);
+    var path = cfg.searchPath || '/search.xml';
+    return fetch(path)
+      .then(function (res) { return res.text(); })
+      .then(function (str) {
+        var parser = new DOMParser();
+        var xml = parser.parseFromString(str, 'text/xml');
+        var entries = xml.querySelectorAll('entry');
+        searchCache = Array.prototype.map.call(entries, function (entry) {
+          var titleEl = entry.querySelector('title');
+          var urlEl = entry.querySelector('url');
+          var contentEl = entry.querySelector('content');
+          var rawContent = contentEl ? contentEl.textContent : '';
+          var plain = rawContent.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          return {
+            title: titleEl ? titleEl.textContent.trim() : '未命名',
+            url: urlEl ? urlEl.textContent.trim() : '/',
+            content: plain
+          };
+        });
+        return searchCache;
+      })
+      .catch(function () {
+        searchCache = [];
+        return [];
+      });
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function renderSearch(keyword) {
+    if (!searchResults) return;
+    var q = keyword.trim();
+    if (!q) {
+      searchResults.innerHTML = '<p class="search-hint">输入关键词即可检索全站文章与笔记。</p>';
+      return;
+    }
+    var lower = q.toLowerCase();
+    var hits = (searchCache || []).filter(function (item) {
+      return item.title.toLowerCase().indexOf(lower) !== -1 || item.content.toLowerCase().indexOf(lower) !== -1;
+    }).slice(0, 20);
+
+    if (!hits.length) {
+      searchResults.innerHTML = '<p class="search-hint">未找到与「' + escapeHtml(q) + '」相关的内容。</p>';
+      return;
+    }
+
+    var safeRegex = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    var html = hits.map(function (item) {
+      var idx = item.content.toLowerCase().indexOf(lower);
+      var start = idx > 36 ? idx - 36 : 0;
+      var snippet = item.content.slice(start, start + 110);
+      if (start > 0) snippet = '…' + snippet;
+      if (start + 110 < item.content.length) snippet += '…';
+      var titleHtml = escapeHtml(item.title).replace(safeRegex, '<mark>$1</mark>');
+      var snippetHtml = escapeHtml(snippet).replace(safeRegex, '<mark>$1</mark>');
+      return '<a class="search-hit" href="' + encodeURI(item.url) + '">' +
+        '<div class="search-hit-title">' + titleHtml + '</div>' +
+        '<div class="search-hit-snippet">' + snippetHtml + '</div>' +
+        '</a>';
+    }).join('');
+    searchResults.innerHTML = html;
+  }
+
+  function openSearch() {
+    if (!searchModal) return;
+    searchModal.classList.add('is-open');
+    searchModal.setAttribute('aria-hidden', 'false');
+    loadSearchData().then(function () {
+      if (searchInput && searchInput.value.trim()) {
+        renderSearch(searchInput.value);
+      }
+    });
+    if (searchInput) {
+      setTimeout(function () { searchInput.focus(); }, 30);
+    }
+  }
+
+  function closeSearch() {
+    if (!searchModal) return;
+    searchModal.classList.remove('is-open');
+    searchModal.setAttribute('aria-hidden', 'true');
+  }
+
+  if (searchTrigger) searchTrigger.addEventListener('click', openSearch);
+  if (searchBackdrop) searchBackdrop.addEventListener('click', closeSearch);
+  if (searchClose) searchClose.addEventListener('click', closeSearch);
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      if (!searchCache) {
+        loadSearchData().then(function () { renderSearch(searchInput.value); });
+      } else {
+        renderSearch(searchInput.value);
+      }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === 'Escape') {
+      closeSearch();
+    }
+  });
+
+  /* ==================== 7. Live2D 优化层（气泡 + 快捷工具 + 显隐） ==================== */
+  var l2dBubble = document.getElementById('l2d-bubble');
+  var l2dSay = document.getElementById('l2d-say');
+  var l2dTheme = document.getElementById('l2d-theme');
+  var l2dHide = document.getElementById('l2d-hide');
+  var l2dWake = document.getElementById('l2d-wake');
+  var bubbleTimer = null;
+  var quotes = (cfg.quotes && cfg.quotes.length) ? cfg.quotes : ['欢迎来到 Kasumiland！'];
+
+  function showL2dMessage(text, duration) {
+    if (!l2dBubble || document.body.classList.contains('l2d-hidden')) return;
+    l2dBubble.textContent = text;
+    l2dBubble.classList.add('is-visible');
+    if (bubbleTimer) clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () {
+      l2dBubble.classList.remove('is-visible');
+    }, duration || 4800);
+  }
+
+  function getTimeGreeting() {
+    var h = new Date().getHours();
+    if (h >= 5 && h < 9) return '早安！愿今天也有东西线晴空般的好心情。';
+    if (h >= 9 && h < 12) return '上午好，欢迎来到 Kasumiland。';
+    if (h >= 12 && h < 14) return '午安，吃过饭后稍微小憩一下吧。';
+    if (h >= 14 && h < 18) return '下午好！来看看随笔或课程笔记吧。';
+    if (h >= 18 && h < 23) return '晚上好，今晚不妨切换「冬夜初雪」模式看看？';
+    return '夜深了，早点休息哦——明天依然是新的一天。';
+  }
+
+  function sayRandomQuote() {
+    var msg = quotes[Math.floor(Math.random() * quotes.length)];
+    showL2dMessage(msg);
+  }
+
+  try {
+    if (localStorage.getItem('kasumiland-l2d-hidden') === '1') {
+      document.body.classList.add('l2d-hidden');
+    }
+  } catch (e) {}
+
+  if (l2dSay) l2dSay.addEventListener('click', sayRandomQuote);
+  if (l2dTheme) l2dTheme.addEventListener('click', toggleTheme);
+  if (l2dHide) {
+    l2dHide.addEventListener('click', function () {
+      document.body.classList.add('l2d-hidden');
+      try { localStorage.setItem('kasumiland-l2d-hidden', '1'); } catch (e) {}
+    });
+  }
+  if (l2dWake) {
+    l2dWake.addEventListener('click', function () {
+      document.body.classList.remove('l2d-hidden');
+      try { localStorage.setItem('kasumiland-l2d-hidden', '0'); } catch (e) {}
+      showL2dMessage('我回来啦！とっておきの笑顔で Wonderhoy!');
+    });
+  }
+
+  // 初次进入页面轻声问候，并为 live2d 画布绑定点击台词互动
+  if (l2dBubble && window.innerWidth > 720) {
+    setTimeout(function () {
+      showL2dMessage(getTimeGreeting(), 5200);
+    }, 1200);
+
+    var attachAttempts = 0;
+    var attachTimer = setInterval(function () {
+      var canvas = document.getElementById('live2dcanvas');
+      attachAttempts++;
+      if (canvas) {
+        canvas.style.cursor = 'pointer';
+        canvas.addEventListener('click', sayRandomQuote);
+        clearInterval(attachTimer);
+      } else if (attachAttempts > 20) {
+        clearInterval(attachTimer);
+      }
+    }, 500);
+  }
+})();

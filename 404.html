@@ -1,99 +1,109 @@
-<!DOCTYPE html>
-<html lang="zh">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>エラー発生。</title>
+  <title>404 | Kasumiland</title>
+  <link rel="icon" href="/favicon.ico">
   <style>
-    @font-face {
-      font-family: 'JetBrains Mono';
-      src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+    :root {
+      --bg: #faf8f4;
+      --paper: #ffffff;
+      --ink: #232325;
+      --muted: #6c6c75;
+      --accent: #3a7ca5;
+      --gold: #d99b26;
+      --border: #e6e2da;
     }
-
-    html,
-    body {
-      height: 100%;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      color: #FFF;
-      background-color: #141516;
-      background-position: 50% 50%;
-      background-repeat: no-repeat;
-      background-image: url(https://ak.hypergryph.com/assets/index/images/ak/pc/bk.jpg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      padding: 24px;
     }
-
-    main {
+    .rainbow {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #e8b931, #e07a5f, #e5989b, #7fb3d5, #3a7ca5, #52b788, #9b72cf);
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 32px;
       text-align: center;
+      box-shadow: 0 10px 30px rgba(35, 35, 37, 0.05);
     }
-
-    #logo {
-      vertical-align: middle;
-      display: inline-block;
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 8px;
     }
-
-    #logo img {
-      width: 300px;
-    }
-
-    #error {
-      vertical-align: middle;
-      display: inline-block;
-    }
-
-    #error a {
-      color: #2BF;
-      padding: 3px 10px;
-      font-size: larger;
-      text-decoration: none;
-    }
-
-    #error a:hover {
-      color: #000;
-      background-color: #2BF;
-    }
-
     h1 {
-      font-size: 60px;
-      color: #FE2;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 12px;
     }
-
-    h2 {
-      font-size: 32px;
-      font-family: "JetBrains Mono";
+    p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.75;
+      margin: 0 0 26px;
     }
-
-    @media (max-width: 768px) {
-      #logo img {
-        width: auto;
-        height: 380px;
-        opacity: .23;
-        position: fixed;
-        bottom: -30px;
-        left: -38%;
-        pointer-events: none;
-      }      
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+    a, button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .primary:hover { background: #2f6688; }
+    .secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .secondary:hover { border-color: var(--gold); color: var(--gold); }
   </style>
 </head>
-
 <body>
-  <main>
-    <a id="logo" href="/">
-      <img src="https://ak.hypergryph.com/assets/index/images/ak/pc/faction/1.png" alt="to home" />
-    </a>
-    <div id="error">
-      <h1>エラー発生。</h1>
-      <h2 style="text-align: left;">404 NOT FOUND</h2>
-      <p style="text-align: left;">
-        <a href="/">首页</a>
-        <a onClick="history.back();">上一页</a>
-      </p>
+  <div class="rainbow"></div>
+  <main class="card">
+    <div class="code">404</div>
+    <h1>这班列车未停靠此站</h1>
+    <p>你访问的页面可能已移动或不存在。不妨返回主页，或继续浏览站内随笔与归档。</p>
+    <div class="actions">
+      <a class="primary" href="/">返回首页</a>
+      <button class="secondary" type="button" onclick="history.back()">返回上一页</button>
     </div>
   </main>
-
 </body>
-
 </html>

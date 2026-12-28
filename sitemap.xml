@@ -11,6 +11,15 @@
   </url>
   
   <url>
+    <loc>https://minalinkasum.github.io/about/index.html</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://minalinkasum.github.io/contact/index.html</loc>
     
     <lastmod>2026-11-28</lastmod>
@@ -174,15 +183,6 @@
   
   <url>
     <loc>https://minalinkasum.github.io/2024/05/01/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E5%BD%93%E4%BB%A3%E6%96%87%E5%AD%A6%E5%8F%B2%E7%AC%94%E8%AE%B0/</loc>
-    
-    <lastmod>2024-09-10</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://minalinkasum.github.io/about/index.html</loc>
     
     <lastmod>2024-09-10</lastmod>
     
@@ -461,14 +461,14 @@
 
   
   <url>
-    <loc>https://minalinkasum.github.io/tags/%E6%96%87%E5%AD%A6/</loc>
+    <loc>https://minalinkasum.github.io/tags/%E7%94%9F%E6%B4%BB/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://minalinkasum.github.io/tags/%E7%94%9F%E6%B4%BB/</loc>
+    <loc>https://minalinkasum.github.io/tags/%E6%96%87%E5%AD%A6/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
