@@ -344,18 +344,32 @@
     }
   } catch (e) {}
 
-  if (l2dSay) l2dSay.addEventListener('click', sayRandomQuote);
-  if (l2dTheme) l2dTheme.addEventListener('click', toggleTheme);
+  if (l2dSay) {
+    l2dSay.addEventListener('click', function (e) {
+      e.stopPropagation();
+      sayRandomQuote();
+    });
+  }
+  if (l2dTheme) {
+    l2dTheme.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleTheme();
+    });
+  }
   if (l2dHide) {
-    l2dHide.addEventListener('click', function () {
+    l2dHide.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (bubbleTimer) clearTimeout(bubbleTimer);
+      if (l2dBubble) l2dBubble.classList.remove('is-visible');
       document.body.classList.add('l2d-hidden');
-      try { localStorage.setItem('kasumiland-l2d-hidden', '1'); } catch (e) {}
+      try { localStorage.setItem('kasumiland-l2d-hidden', '1'); } catch (err) {}
     });
   }
   if (l2dWake) {
-    l2dWake.addEventListener('click', function () {
+    l2dWake.addEventListener('click', function (e) {
+      e.stopPropagation();
       document.body.classList.remove('l2d-hidden');
-      try { localStorage.setItem('kasumiland-l2d-hidden', '0'); } catch (e) {}
+      try { localStorage.setItem('kasumiland-l2d-hidden', '0'); } catch (err) {}
       showL2dMessage('我回来啦！とっておきの笑顔で Wonderhoy!');
     });
   }
@@ -364,7 +378,7 @@
   if (l2dBubble && window.innerWidth > 720) {
     setTimeout(function () {
       showL2dMessage(getTimeGreeting(), 5200);
-    }, 1200);
+    }, 1400);
 
     var attachAttempts = 0;
     var attachTimer = setInterval(function () {
@@ -380,32 +394,134 @@
     }, 500);
   }
 
-  /* ==================== 8. 虹咲学园 13 人跨页伴读挂件 ==================== */
+  /* ==================== 8. 虹咲学园 13 人跨页伴读挂件（预加载 + 图文同步 + 入站随机台词） ==================== */
   var nijiMembers = [
-    { id: '01', name: '高咲侑', color: '#444444', line: '大家闪闪发光的梦想，就由我来应援！' },
-    { id: '02', name: '上原步梦', color: '#ed7d95', line: '一步一步地，和大家一起向前迈进吧♪' },
-    { id: '03', name: '中须霞', color: '#e7d600', line: '欢迎来到世界第一可爱的 Kasumiland！L-O-V-E かすみん！' },
-    { id: '04', name: '樱坂雫', color: '#01b7ed', line: '今天也来细细品味文字与戏剧的魅力吧。' },
-    { id: '05', name: '朝香果林', color: '#485ec6', line: '迷路也没关系，顺着自己的节奏走下去。' },
-    { id: '06', name: '宫下爱', color: '#ff5800', line: '开心最重要！读累了就伸个懒腰吧～' },
-    { id: '07', name: '近江彼方', color: '#a664a0', line: '慢慢读也没关系哦……困了记得小睡一会儿zzZ' },
-    { id: '08', name: '优木雪菜', color: '#d81c2f', line: '全力奔跑的「喜欢」，一定能跨越山海！CHASE!' },
-    { id: '09', name: '艾玛·维尔德', color: '#84c36e', line: '像晴朗午后的微风一样，放松心情看看文章吧。' },
-    { id: '10', name: '天王寺璃奈', color: '#9ca5b9', line: '璃奈酱板：(^o^) 正在和你建立信号连接。' },
-    { id: '11', name: '三船栞子', color: '#37b484', line: '治学与修身皆须笃实，请静心阅览本篇笔记。' },
-    { id: '12', name: '米娅·泰勒', color: '#a9a898', line: 'Hey, this page actually has a pretty good rhythm.' },
-    { id: '13', name: '钟岚珠', color: '#f8c8c4', line: '最棒的舞台和最精彩的文章，岚珠全都认可！' }
+    {
+      id: '01', name: '高咲侑', color: '#444444',
+      lines: [
+        '大家闪闪发光的梦想，就由我来应援！',
+        'ヒトリダケナンテエラベナイヨー！每一个人的闪光都同样珍贵。'
+      ]
+    },
+    {
+      id: '02', name: '上原步梦', color: '#ed7d95',
+      lines: [
+        '一步一步地，和大家一起向前迈进吧♪',
+        '能和你一起走过这四年的风景，真的很开心。'
+      ]
+    },
+    {
+      id: '03', name: '中须霞', color: '#e7d600',
+      lines: [
+        '欢迎来到世界第一可爱的 Kasumiland！L-O-V-E かすみん！',
+        'とっておきの笑顔で Wonderhoy! 今天也要开开心心逛网站哦～',
+        '哼哼，霞霞可是 Kasumiland 的头号看板，可不许只看右下角！',
+        'Neo Sky, Neo Map！雨过天晴后一定会遇见彩虹的！',
+        '点一下霞霞，就能把同好会的其他伙伴也叫出来一起玩哦♪'
+      ]
+    },
+    {
+      id: '04', name: '樱坂雫', color: '#01b7ed',
+      lines: [
+        '今天也来细细品味文字与戏剧的魅力吧。',
+        '每一篇归档，都是演给未来自己看的一幕剧。'
+      ]
+    },
+    {
+      id: '05', name: '朝香果林', color: '#485ec6',
+      lines: [
+        '迷路也没关系，顺着自己的节奏走下去。',
+        '偶尔停下来看看风景，也算是一种优雅吧。'
+      ]
+    },
+    {
+      id: '06', name: '宫下爱', color: '#ff5800',
+      lines: [
+        '开心最重要！读累了就伸个懒腰吧～',
+        '爱酱的冷笑话时间——要不要听一个提提神？'
+      ]
+    },
+    {
+      id: '07', name: '近江彼方', color: '#a664a0',
+      lines: [
+        '慢慢读也没关系哦……困了记得小睡一会儿 zzZ',
+        '彼方已经帮大家泡好热茶啦，舒舒服服看文章吧。'
+      ]
+    },
+    {
+      id: '08', name: '优木雪菜', color: '#d81c2f',
+      lines: [
+        '全力奔跑的「喜欢」，一定能跨越山海！CHASE!',
+        'どんな時も、夢が僕らの太陽さ——把热爱燃烧到最后吧！'
+      ]
+    },
+    {
+      id: '09', name: '艾玛·维尔德', color: '#84c36e',
+      lines: [
+        '像晴朗午后的微风一样，放松心情读几首诗吧。',
+        '微风拂过台场海面，今天也是温柔的一天呢。'
+      ]
+    },
+    {
+      id: '10', name: '天王寺璃奈', color: '#9ca5b9',
+      lines: [
+        '璃奈酱板：(^o^) 正在和你建立信号连接。',
+        '想联系站主的话，邮件和 GitHub 信号都保持畅通哦。'
+      ]
+    },
+    {
+      id: '11', name: '三船栞子', color: '#37b484',
+      lines: [
+        '治学与修身皆须笃实，请静心阅览本篇笔记。',
+        '文字之学贵在追本溯源，不妨结合左侧目录细读。'
+      ]
+    },
+    {
+      id: '12', name: '米娅·泰勒', color: '#a9a898',
+      lines: [
+        'Hey, this page actually has a pretty good rhythm.',
+        'Don’t overthink it—just enjoy the melody of the words.'
+      ]
+    },
+    {
+      id: '13', name: '钟岚珠', color: '#f8c8c4',
+      lines: [
+        '最棒的舞台和最精彩的文章，岚珠全都认可！',
+        '自信满满地大步往前走，这就是岚珠的风格！'
+      ]
+    }
   ];
 
   var nijiDock = document.getElementById('niji-dock');
-  var nijiSticker = document.getElementById('niji-sticker');
-  var nijiStandee = document.getElementById('niji-standee');
+  var nijiImg = document.getElementById('niji-img');
   var nijiBadge = document.getElementById('niji-badge');
   var nijiBubble = document.getElementById('niji-bubble');
   var nijiBtn = document.getElementById('niji-figure-btn');
   var nijiClose = document.getElementById('niji-close');
   var nijiWake = document.getElementById('niji-wake');
   var nijiTimer = null;
+  var nijiRenderToken = 0;
+
+  function useStandeeMode() {
+    return window.innerWidth >= 1480;
+  }
+
+  function getNijiSrc(member) {
+    return useStandeeMode()
+      ? '/img/niji/c' + member.id + '.png'
+      : '/img/niji/c' + member.id + 's.png';
+  }
+
+  function pickRandomLine(member) {
+    var arr = member.lines || [];
+    return arr.length ? arr[Math.floor(Math.random() * arr.length)] : '';
+  }
+
+  function preloadNiji(idx) {
+    var m = nijiMembers[idx % nijiMembers.length];
+    var img = new Image();
+    img.src = getNijiSrc(m);
+  }
 
   function pickMemberIndexByPath() {
     var p = decodeURIComponent(window.location.pathname || '/');
@@ -431,28 +547,44 @@
 
   var currentNijiIdx = pickMemberIndexByPath();
 
+  function showNijiBubble(text, duration) {
+    if (!nijiBubble || !text || document.body.classList.contains('niji-hidden')) return;
+    nijiBubble.textContent = text;
+    nijiBubble.classList.add('is-visible');
+    if (nijiTimer) clearTimeout(nijiTimer);
+    nijiTimer = setTimeout(function () {
+      nijiBubble.classList.remove('is-visible');
+    }, duration || 4500);
+  }
+
   function renderNiji(idx, showLine) {
-    if (!nijiDock) return;
+    if (!nijiDock || !nijiImg) return;
+    var token = ++nijiRenderToken;
     var m = nijiMembers[idx % nijiMembers.length];
-    if (nijiSticker) {
-      nijiSticker.src = '/img/niji/c' + m.id + 's.png';
-      nijiSticker.alt = m.name;
+    var targetSrc = getNijiSrc(m);
+
+    // 预加载目标图像，确保图像加载完毕后再同步替换角色、名牌与台词气泡（杜绝词先人后）
+    var loader = new Image();
+    function applyAfterLoad() {
+      if (token !== nijiRenderToken) return;
+      nijiImg.src = targetSrc;
+      nijiImg.alt = m.name;
+      if (nijiBadge) {
+        nijiBadge.textContent = m.name;
+        nijiBadge.style.setProperty('--niji-color', m.color);
+      }
+      if (showLine) {
+        showNijiBubble(pickRandomLine(m), 4500);
+      }
+      // 空闲时提前预加载下一位成员
+      preloadNiji((idx + 1) % nijiMembers.length);
     }
-    if (nijiStandee) {
-      nijiStandee.src = '/img/niji/c' + m.id + '.png';
-      nijiStandee.alt = m.name;
-    }
-    if (nijiBadge) {
-      nijiBadge.textContent = m.name;
-      nijiBadge.style.setProperty('--niji-color', m.color);
-    }
-    if (showLine && nijiBubble && !document.body.classList.contains('niji-hidden')) {
-      nijiBubble.textContent = m.line;
-      nijiBubble.classList.add('is-visible');
-      if (nijiTimer) clearTimeout(nijiTimer);
-      nijiTimer = setTimeout(function () {
-        nijiBubble.classList.remove('is-visible');
-      }, 4200);
+
+    loader.onload = applyAfterLoad;
+    loader.onerror = applyAfterLoad;
+    loader.src = targetSrc;
+    if (loader.complete && loader.naturalWidth > 0) {
+      applyAfterLoad();
     }
   }
 
@@ -462,24 +594,31 @@
     }
   } catch (e) {}
 
-  if (nijiDock) {
-    renderNiji(currentNijiIdx, false);
+  if (nijiDock && window.innerWidth > 1080) {
+    // 进入页面时自动加载角色并在图像就绪后随机弹出一句台词（含首页中须霞）
+    renderNiji(currentNijiIdx, true);
+
     if (nijiBtn) {
-      nijiBtn.addEventListener('click', function () {
+      nijiBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
         currentNijiIdx = (currentNijiIdx + 1) % nijiMembers.length;
         renderNiji(currentNijiIdx, true);
       });
     }
     if (nijiClose) {
-      nijiClose.addEventListener('click', function () {
+      nijiClose.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (nijiTimer) clearTimeout(nijiTimer);
+        if (nijiBubble) nijiBubble.classList.remove('is-visible');
         document.body.classList.add('niji-hidden');
-        try { localStorage.setItem('kasumiland-niji-hidden', '1'); } catch (e) {}
+        try { localStorage.setItem('kasumiland-niji-hidden', '1'); } catch (err) {}
       });
     }
     if (nijiWake) {
-      nijiWake.addEventListener('click', function () {
+      nijiWake.addEventListener('click', function (e) {
+        e.stopPropagation();
         document.body.classList.remove('niji-hidden');
-        try { localStorage.setItem('kasumiland-niji-hidden', '0'); } catch (e) {}
+        try { localStorage.setItem('kasumiland-niji-hidden', '0'); } catch (err) {}
         renderNiji(currentNijiIdx, true);
       });
     }

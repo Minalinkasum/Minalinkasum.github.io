@@ -1288,8 +1288,8 @@ body.l2d-hidden .l2d-enhance {
 .l2d-enhance {
   position: fixed;
   right: 18px;
-  bottom: 244px;
-  z-index: 99999;
+  bottom: 286px;
+  z-index: 100002;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -1468,27 +1468,19 @@ body.niji-hidden .niji-dock {
   transform: translateY(-4px) scale(1.03);
 }
 
-.niji-sticker {
+.niji-avatar-img {
   width: 82px;
   height: 82px;
   object-fit: contain;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.16));
   animation: nijiFloat 4.2s ease-in-out infinite;
-}
-
-.niji-standee {
-  display: none;
+  transition: opacity 0.18s ease;
 }
 
 @media (min-width: 1480px) {
-  .niji-sticker {
-    display: none;
-  }
-  .niji-standee {
-    display: block;
-    height: 210px;
+  .niji-avatar-img {
     width: auto;
-    object-fit: contain;
+    height: 205px;
     filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.18));
     animation: nijiFloat 4.5s ease-in-out infinite;
   }
