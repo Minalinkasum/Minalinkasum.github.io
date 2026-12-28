@@ -1269,22 +1269,27 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
    ========================================================================== */
 body.l2d-hidden .l2d-enhance {
   opacity: 0 !important;
+  visibility: hidden !important;
   pointer-events: none !important;
   transform: translateY(18px);
 }
 
+body.l2d-hidden .l2d-enhance * {
+  pointer-events: none !important;
+}
+
 .l2d-enhance {
   position: fixed;
-  right: 16px;
+  right: 12px;
   bottom: 0;
-  z-index: 950;
+  z-index: 940;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
   pointer-events: none;
   font-family: var(--font-heiti);
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
 }
 
 .kasumi-desk-btn {
@@ -1296,8 +1301,19 @@ body.l2d-hidden .l2d-enhance {
   pointer-events: auto;
   display: block;
   line-height: 0;
+  outline: none;
   transform-origin: center bottom;
   transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.kasumi-desk-btn:focus {
+  outline: none;
+}
+
+.kasumi-desk-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 10px;
 }
 
 .kasumi-desk-btn:hover {
@@ -1309,7 +1325,7 @@ body.l2d-hidden .l2d-enhance {
 }
 
 .kasumi-desk-img {
-  width: 166px;
+  width: 156px;
   height: auto;
   display: block;
   filter: drop-shadow(0 6px 16px rgba(35, 34, 32, 0.16));
@@ -1384,14 +1400,14 @@ body.l2d-hidden .l2d-enhance {
   position: fixed;
   right: 20px;
   bottom: 72px;
-  z-index: 900;
+  z-index: 960;
   display: none;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--paper);
+  background: var(--paper-solid);
   color: var(--ink-soft);
-  font-family: var(--font-sans);
+  font-family: var(--font-heiti);
   font-size: 0.8rem;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
@@ -1410,9 +1426,9 @@ body.l2d-hidden .l2d-wake {
 
 .back-to-top {
   position: fixed;
-  right: 192px;
+  right: 178px;
   bottom: 20px;
-  z-index: 900;
+  z-index: 960;
   width: 38px;
   height: 38px;
   border-radius: 50%;
