@@ -3,21 +3,42 @@
 
   var cfg = window.KASUMILAND_CONFIG || {};
 
-  /* ==================== 1. 昼夜色彩模式切换 ==================== */
+  /* ==================== 1. 昼夜色彩模式切换（零卡顿双图层预热） ==================== */
+  var bgLayerDay = document.getElementById('bg-layer-day');
+  var bgLayerNight = document.getElementById('bg-layer-night');
+
   function getTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
+  function preloadOppositeBg() {
+    var dark = getTheme() === 'dark';
+    var targetSrc = dark ? '/img/odaiba-day.jpg' : '/img/odaiba-night.jpg';
+    var targetLayer = dark ? bgLayerDay : bgLayerNight;
+    if (!targetLayer || targetLayer.classList.contains('is-ready')) return;
+    var img = new Image();
+    img.decoding = 'async';
+    function markReady() {
+      targetLayer.classList.add('is-ready');
+    }
+    img.onload = function () {
+      if (img.decode) {
+        img.decode().then(markReady, markReady);
+      } else {
+        markReady();
+      }
+    };
+    img.src = targetSrc;
+  }
+
   function setTheme(next) {
     document.documentElement.setAttribute('data-theme', next);
+    if (next === 'dark' && bgLayerNight) bgLayerNight.classList.add('is-ready');
+    if (next === 'light' && bgLayerDay) bgLayerDay.classList.add('is-ready');
     try {
       localStorage.setItem('kasumiland-theme', next);
     } catch (e) {}
-    if (next === 'dark') {
-      startSnow();
-    } else {
-      stopSnow();
-    }
+    syncAmbientMode(next);
   }
 
   function toggleTheme() {
@@ -26,13 +47,20 @@
     showL2dMessage(
       next === 'dark'
         ? '已切换至「冬夜初雪」模式——Snow Halation 暖橙夜色亮起。'
-        : '已切换至「台场晴空」模式——Neo Sky, Neo Map！'
+        : '已切换至「台场晴空」模式——晴风花瓣与海景一起展开♪'
     );
   }
 
   var themeToggleBtn = document.getElementById('theme-toggle');
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', toggleTheme);
+  }
+
+  // 空闲时静默预加载另一昼夜形态的背景图，确保点击切换瞬间完成无白屏无卡顿
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(preloadOppositeBg, { timeout: 2000 });
+  } else {
+    setTimeout(preloadOppositeBg, 1000);
   }
 
   /* ==================== 2. 移动端导航抽屉 ==================== */
@@ -45,80 +73,202 @@
     });
   }
 
-  /* ==================== 3. 冬夜初雪 Canvas 粒子 ==================== */
-  var snowCanvas = document.getElementById('snow-canvas');
-  var snowRaf = null;
-  var flakes = [];
+  /* ==================== 3. 昼夜双态轻氛围 Canvas（日间晴风花瓣 / 夜间冬夜初雪） ==================== */
+  var ambientCanvas = document.getElementById('snow-canvas');
+  var ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+  var ambientRaf = null;
+  var ambientMode = getTheme();
+  var ambientParticles = [];
+  var ambientLastTs = 0;
+  var ambientW = 0;
+  var ambientH = 0;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var petalPalette = [
+    'rgba(241, 170, 188, ',  // 蔷薇浅粉
+    'rgba(248, 204, 214, ',  // 樱粉微光
+    'rgba(235, 198, 112, ',  // 中须霞柔金
+    'rgba(252, 232, 236, '   // 晴空淡白粉
+  ];
 
-  function initFlakes(w, h) {
-    var count = Math.min(64, Math.max(32, Math.floor(w / 24)));
-    flakes = [];
-    for (var i = 0; i < count; i++) {
-      flakes.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 2.4 + 1.2,
-        vy: Math.random() * 0.65 + 0.3,
-        vx: (Math.random() - 0.5) * 0.4,
-        alpha: Math.random() * 0.45 + 0.4
-      });
+  function resizeAmbientCanvas() {
+    if (!ambientCanvas) return;
+    ambientW = window.innerWidth;
+    ambientH = window.innerHeight;
+    if (ambientCanvas.width !== ambientW) ambientCanvas.width = ambientW;
+    if (ambientCanvas.height !== ambientH) ambientCanvas.height = ambientH;
+  }
+
+  function buildAmbientParticles(mode) {
+    var w = ambientW || window.innerWidth;
+    var h = ambientH || window.innerHeight;
+    ambientParticles = [];
+    var i;
+    if (mode === 'dark') {
+      var snowCount = Math.min(44, Math.max(22, Math.floor(w / 34)));
+      for (i = 0; i < snowCount; i++) {
+        ambientParticles.push({
+          kind: 'snow',
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.2 + 1.1,
+          vy: Math.random() * 0.58 + 0.28,
+          vx: (Math.random() - 0.5) * 0.34,
+          phase: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.42 + 0.36
+        });
+      }
+    } else {
+      // 日间：台场海风中的轻盈蔷薇花瓣 + 少量晴空暖光浮尘
+      var petalCount = Math.min(24, Math.max(12, Math.floor(w / 62)));
+      for (i = 0; i < petalCount; i++) {
+        ambientParticles.push({
+          kind: 'petal',
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: Math.random() * 4.2 + 4.4,
+          vx: Math.random() * 0.48 + 0.32,
+          vy: Math.random() * 0.42 + 0.26,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.028,
+          tilt: Math.random() * Math.PI * 2,
+          vtilt: Math.random() * 0.032 + 0.016,
+          color: petalPalette[i % petalPalette.length],
+          alpha: Math.random() * 0.26 + 0.34
+        });
+      }
+      var moteCount = Math.min(10, Math.max(6, Math.floor(w / 160)));
+      for (i = 0; i < moteCount; i++) {
+        ambientParticles.push({
+          kind: 'mote',
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.6 + 1.6,
+          vx: Math.random() * 0.16 + 0.06,
+          vy: -(Math.random() * 0.14 + 0.05),
+          phase: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.18 + 0.16
+        });
+      }
     }
   }
 
-  function startSnow() {
-    if (!snowCanvas || snowRaf) return;
-    var ctx = snowCanvas.getContext('2d');
-    if (!ctx) return;
-
-    function resize() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-      if (!flakes.length) initFlakes(snowCanvas.width, snowCanvas.height);
+  function drawAmbientFrame(ts) {
+    if (document.hidden || reduceMotion || !ambientCtx) {
+      ambientRaf = null;
+      return;
     }
-    resize();
-    window.addEventListener('resize', resize);
+    // 约 40fps 轻节流，视觉流畅同时大幅降低低配设备 CPU 占用
+    if (ambientLastTs && ts - ambientLastTs < 24) {
+      ambientRaf = requestAnimationFrame(drawAmbientFrame);
+      return;
+    }
+    var dt = ambientLastTs ? Math.min(2.2, (ts - ambientLastTs) / 16.67) : 1;
+    ambientLastTs = ts;
 
-    function draw() {
-      if (getTheme() !== 'dark') {
-        stopSnow();
-        return;
-      }
-      var w = snowCanvas.width;
-      var h = snowCanvas.height;
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
+    var w = ambientW;
+    var h = ambientH;
+    var ctx = ambientCtx;
+    ctx.clearRect(0, 0, w, h);
+
+    for (var i = 0; i < ambientParticles.length; i++) {
+      var p = ambientParticles[i];
+      if (p.kind === 'snow') {
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 245, 228, ' + f.alpha + ')';
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 245, 228, ' + p.alpha + ')';
         ctx.fill();
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.y * 0.01) * 0.18;
-        if (f.y > h + 6) {
-          f.y = -6;
-          f.x = Math.random() * w;
+        p.y += p.vy * dt;
+        p.x += (p.vx + Math.sin(p.y * 0.01 + p.phase) * 0.18) * dt;
+        if (p.y > h + 6) { p.y = -6; p.x = Math.random() * w; }
+        if (p.x > w + 6) p.x = -6;
+        if (p.x < -6) p.x = w + 6;
+      } else if (p.kind === 'petal') {
+        p.rot += p.vrot * dt;
+        p.tilt += p.vtilt * dt;
+        var scaleY = 0.42 + Math.abs(Math.cos(p.tilt)) * 0.58;
+        var s = p.size;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(1, scaleY);
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.7);
+        ctx.bezierCurveTo(s * 0.75, -s * 0.45, s * 0.7, s * 0.55, 0, s * 0.75);
+        ctx.bezierCurveTo(-s * 0.7, s * 0.55, -s * 0.75, -s * 0.45, 0, -s * 0.7);
+        ctx.fillStyle = p.color + p.alpha + ')';
+        ctx.fill();
+        ctx.restore();
+
+        p.x += (p.vx + Math.sin(p.tilt) * 0.24) * dt;
+        p.y += p.vy * dt;
+        if (p.y > h + 14 || p.x > w + 14) {
+          if (Math.random() < 0.65) {
+            p.x = Math.random() * w * 0.85;
+            p.y = -12;
+          } else {
+            p.x = -12;
+            p.y = Math.random() * h * 0.7;
+          }
         }
-        if (f.x > w + 6) f.x = -6;
-        if (f.x < -6) f.x = w + 6;
+      } else {
+        // 晴空柔和暖金微光粒子
+        p.phase += 0.025 * dt;
+        var pulse = p.alpha * (0.62 + 0.38 * Math.sin(p.phase));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(244, 212, 128, ' + pulse.toFixed(3) + ')';
+        ctx.fill();
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+        if (p.x > w + 8) p.x = -8;
       }
-      snowRaf = requestAnimationFrame(draw);
     }
-    snowRaf = requestAnimationFrame(draw);
+
+    ambientRaf = requestAnimationFrame(drawAmbientFrame);
   }
 
-  function stopSnow() {
-    if (snowRaf) {
-      cancelAnimationFrame(snowRaf);
-      snowRaf = null;
-    }
-    if (snowCanvas) {
-      var ctx = snowCanvas.getContext('2d');
-      if (ctx) ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  function startAmbient() {
+    if (reduceMotion || !ambientCanvas || !ambientCtx || ambientRaf) return;
+    resizeAmbientCanvas();
+    if (!ambientParticles.length) buildAmbientParticles(ambientMode);
+    ambientLastTs = 0;
+    ambientRaf = requestAnimationFrame(drawAmbientFrame);
+  }
+
+  function syncAmbientMode(mode) {
+    ambientMode = mode;
+    if (reduceMotion || !ambientCanvas || !ambientCtx) return;
+    resizeAmbientCanvas();
+    buildAmbientParticles(mode);
+    if (!ambientRaf && !document.hidden) {
+      ambientLastTs = 0;
+      ambientRaf = requestAnimationFrame(drawAmbientFrame);
     }
   }
 
-  if (getTheme() === 'dark') {
-    startSnow();
+  var resizeDebounce = null;
+  window.addEventListener('resize', function () {
+    if (resizeDebounce) clearTimeout(resizeDebounce);
+    resizeDebounce = setTimeout(function () {
+      resizeAmbientCanvas();
+      buildAmbientParticles(ambientMode);
+    }, 180);
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (ambientRaf) {
+        cancelAnimationFrame(ambientRaf);
+        ambientRaf = null;
+      }
+    } else if (!reduceMotion) {
+      startAmbient();
+    }
+  });
+
+  if (!reduceMotion && ambientCanvas) {
+    startAmbient();
   }
 
   /* ==================== 4. 阅读进度条 & 回到顶部 ==================== */
