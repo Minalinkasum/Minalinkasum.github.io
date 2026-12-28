@@ -4,25 +4,25 @@
    ========================================================================== */
 
 :root {
-  --bg: #faf8f4;
-  --bg-subtle: #f2eee6;
-  --paper: rgba(255, 255, 255, 0.9);
-  --paper-solid: #ffffff;
-  --paper-glass: rgba(255, 255, 255, 0.82);
-  --ink: #232325;
-  --ink-soft: #4e4f54;
-  --muted: #787a82;
-  --border: #e6e1d7;
-  --border-strong: #d5cec1;
+  --bg: #f6efe0;              /* 温润淡米黄纸本底色 */
+  --bg-subtle: #ede3cf;
+  --paper: rgba(253, 250, 242, 0.87);
+  --paper-solid: #fdfaf2;
+  --paper-glass: rgba(252, 248, 238, 0.84);
+  --ink: #232220;
+  --ink-soft: #4c4a45;
+  --muted: #78746c;
+  --border: #e2d7c2;
+  --border-strong: #cfc1a7;
   --accent: #009bbf;          /* 东京地铁东西线水蓝 × 台场晴空 */
   --accent-hover: #007d9b;
-  --accent-soft: rgba(0, 155, 191, 0.1);
-  --gold: #d99b26;            /* 中须霞柔和琥珀黄 */
-  --gold-soft: rgba(217, 155, 38, 0.12);
-  --quote-bg: #f6f3ec;
-  --code-bg: #f4f1ea;
-  --shadow-sm: 0 2px 10px rgba(35, 35, 37, 0.04);
-  --shadow-md: 0 10px 30px rgba(35, 35, 37, 0.07);
+  --accent-soft: rgba(0, 155, 191, 0.11);
+  --gold: #c98a1a;            /* 中须霞柔和琥珀黄 */
+  --gold-soft: rgba(201, 138, 26, 0.14);
+  --quote-bg: rgba(244, 236, 218, 0.82);
+  --code-bg: #efe7d6;
+  --shadow-sm: 0 2px 12px rgba(55, 45, 28, 0.06);
+  --shadow-md: 0 10px 30px rgba(55, 45, 28, 0.1);
   --radius-sm: 8px;
   --radius-md: 12px;
   --font-heiti: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "SimHei", "Heiti SC", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -35,25 +35,25 @@
 
 :root[data-theme="dark"],
 html[data-theme="dark"] {
-  --bg: #111622;              /* 冬夜深靛蓝 */
-  --bg-subtle: #182032;
-  --paper: rgba(23, 30, 46, 0.9);
-  --paper-solid: #171e2e;
-  --paper-glass: rgba(23, 30, 46, 0.86);
-  --ink: #f2efe8;
-  --ink-soft: #d0d3dc;
-  --muted: #98a2b8;
-  --border: #2a3650;
-  --border-strong: #3d4e70;
+  --bg: #16181c;              /* 沉稳深炭灰底色 */
+  --bg-subtle: #20232a;
+  --paper: rgba(27, 30, 36, 0.85);
+  --paper-solid: #1b1e24;
+  --paper-glass: rgba(24, 27, 32, 0.84);
+  --ink: #f1eee8;
+  --ink-soft: #cfccc4;
+  --muted: #9899a1;
+  --border: #323640;
+  --border-strong: #464c5a;
   --accent: #f59e0b;          /* Snow Halation 暖橙光 */
   --accent-hover: #fbbf24;
   --accent-soft: rgba(245, 158, 11, 0.16);
   --gold: #60a5fa;
   --gold-soft: rgba(96, 165, 250, 0.16);
-  --quote-bg: #1c2538;
-  --code-bg: #1b2334;
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.42);
+  --quote-bg: rgba(34, 38, 46, 0.85);
+  --code-bg: #22262e;
+  --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.46);
 }
 
 *, *::before, *::after {
@@ -76,7 +76,7 @@ body {
   overflow-x: hidden;
 }
 
-/* 台场海滨公园淡色系固定背景层（不影响正文可读性） */
+/* 台场海滨公园高清固定背景层（清晰通透且保持正文可读性） */
 body::before {
   content: "";
   position: fixed;
@@ -85,10 +85,10 @@ body::before {
   pointer-events: none;
   background-image: url("/img/odaiba-day.jpg");
   background-size: cover;
-  background-position: center 35%;
+  background-position: center 38%;
   background-repeat: no-repeat;
-  opacity: 0.36;
-  filter: brightness(1.08) saturate(0.82) blur(1px);
+  opacity: 0.58;
+  filter: brightness(1.03) contrast(1.02) saturate(0.94);
   transition: opacity 0.5s ease, filter 0.5s ease;
 }
 
@@ -100,25 +100,25 @@ body::after {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(250, 248, 244, 0.52) 0%,
-    rgba(250, 248, 244, 0.68) 50%,
-    rgba(250, 248, 244, 0.84) 100%
+    rgba(246, 239, 224, 0.34) 0%,
+    rgba(246, 239, 224, 0.48) 52%,
+    rgba(246, 239, 224, 0.66) 100%
   );
   transition: background 0.5s ease;
 }
 
 html[data-theme="dark"] body::before {
   background-image: url("/img/odaiba-night.jpg");
-  opacity: 0.28;
-  filter: brightness(0.8) saturate(0.85) blur(1.2px);
+  opacity: 0.52;
+  filter: brightness(0.94) contrast(1.04) saturate(0.98);
 }
 
 html[data-theme="dark"] body::after {
   background: linear-gradient(
     180deg,
-    rgba(17, 22, 34, 0.62) 0%,
-    rgba(17, 22, 34, 0.76) 55%,
-    rgba(17, 22, 34, 0.88) 100%
+    rgba(22, 24, 28, 0.4) 0%,
+    rgba(22, 24, 28, 0.56) 55%,
+    rgba(22, 24, 28, 0.72) 100%
   );
 }
 
@@ -743,6 +743,86 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
   font-size: 1.15rem;
   margin: 1.7em 0 0.65em;
   color: var(--accent);
+}
+
+.markdown-body h4 {
+  font-size: 1.04rem;
+  margin: 1.35em 0 0.55em;
+  color: var(--ink);
+}
+
+.markdown-body h5 {
+  font-size: 0.98rem;
+  margin: 1.1em 0 0.45em;
+  color: var(--ink-soft);
+}
+
+/* 考研分卷快捷导航栏与卡片 */
+.kaoyan-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  margin: 0 0 24px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-heiti);
+  font-size: 0.86rem;
+}
+
+.kaoyan-bar a {
+  font-weight: 600;
+}
+
+.kaoyan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 20px 0 28px;
+}
+
+.kaoyan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kaoyan-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+
+.kaoyan-card-num {
+  font-family: var(--font-heiti);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.kaoyan-card-title {
+  font-family: var(--font-heiti);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kaoyan-card-desc {
+  font-family: var(--font-heiti);
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .markdown-body p {
