@@ -415,6 +415,8 @@
     if (p.indexOf('/contact') === 0) return 9;       // 天王寺璃奈
     if (p.indexOf('2026随笔合集') !== -1) return 7;  // 优木雪菜
     if (p.indexOf('汉语与古代文化') !== -1) return 10; // 三船栞子
+    if (p.indexOf('外国诗歌研究') !== -1) return 8;    // 艾玛·维尔德
+    if (p.indexOf('本科毕业论文') !== -1) return 1;    // 上原步梦
     if (p.indexOf('ancient-literature') !== -1) return 1; // 上原步梦
     if (p.indexOf('modern-literature') !== -1) return 4;  // 朝香果林
     if (p.indexOf('world-literature') !== -1) return 11;  // 米娅
