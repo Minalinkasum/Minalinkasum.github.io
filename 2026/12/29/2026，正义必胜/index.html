@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>2026，正义必胜 | Kasumiland</title>
+  <meta name="description" content="百啭无人能解，因风飞过蔷薇。">
+  <meta name="author" content="M0rsyu">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kasumiland-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if ('light' === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+<meta name="generator" content="Hexo 7.2.0"><link rel="alternate" href="/atom.xml" title="Kasumiland" type="application/atom+xml">
+</head>
+<body class="is-post">
+  
+    <div class="rainbow-bar" aria-hidden="true"></div>
+  
+
+  
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  
+
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-layer bg-layer-day" id="bg-layer-day"></div>
+    <div class="bg-layer bg-layer-night" id="bg-layer-night"></div>
+  </div>
+
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="brand-avatar" src="/img/tozai-avatar.jpg" alt="Tokyo Metro Tozai Line 15000 Series">
+      <div class="brand-text">
+        <span class="brand-title">Kasumiland</span>
+        
+          <span class="brand-subtitle">とっておきの笑顔でWonderhoy!</span>
+        
+      </div>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      
+        
+          
+          <a class="nav-link " href="/">Home</a>
+        
+          
+          <a class="nav-link " href="/about/">About</a>
+        
+          
+          <a class="nav-link " href="/cv/">CV</a>
+        
+          
+          <a class="nav-link " href="/contact/">Contact</a>
+        
+          
+          <a class="nav-link " href="/archives/">Archives</a>
+        
+      
+    </nav>
+
+    <div class="header-actions">
+      
+        <button type="button" class="icon-btn" id="search-trigger" title="站内检索 (Ctrl+K)" aria-label="站内检索">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+      
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" title="切换晴空 / 冬夜初雪模式" aria-label="切换色彩模式">
+        <span class="theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon-moon" aria-hidden="true">❄</span>
+      </button>
+      <button type="button" class="icon-btn nav-toggle" id="nav-toggle" title="展开菜单" aria-label="展开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+  <div class="site-container">
+    
+<div class="article-layout has-toc">
+  
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="文章目录">
+      <div class="toc-card">
+        <div class="toc-header">
+          <span>目录</span>
+          <button type="button" class="toc-collapse-btn" id="toc-collapse-btn" title="折叠/展开目录">收起</button>
+        </div>
+        <div class="toc-body" id="toc-body">
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%99%84%EF%BC%9A2026-%E5%85%B3%E9%94%AE%E8%B5%9B%E4%BA%8B%E4%B8%8E%E6%96%87%E4%B8%AD%E5%85%B8%E6%95%85%E5%AE%A2%E8%A7%82%E5%BD%95"><span class="toc-text">附：2026 关键赛事与文中典故客观录</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E3%80%812026-%E5%B9%B4%E5%85%AD%E5%A4%A7%E6%A0%B8%E5%BF%83%E8%B5%9B%E4%BA%8B%E8%AE%B0%E5%BD%95"><span class="toc-text">一、2026 年六大核心赛事记录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%96%87%E4%B8%AD%E5%8E%86%E5%8F%B2%E8%8A%82%E7%82%B9%E4%B8%8E%E5%85%B8%E6%95%85%E5%A4%87%E8%80%83"><span class="toc-text">二、文中历史节点与典故备考</span></a></li></ol></li></ol>
+        </div>
+      </div>
+    </aside>
+  
+
+  <article class="article-paper">
+    <header class="article-header">
+      <div class="article-meta">
+        
+          <time datetime="2026-12-29T12:16:00.000Z">2026 年 12 月 29 日</time>
+        
+        
+          <span class="meta-sep">·</span>
+          <span>约 3.1k 字</span>
+        
+        
+          <span class="meta-sep">·</span>
+          <span>预计阅读 6 mins.</span>
+        
+        
+          <span class="meta-sep">·</span>
+          <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv">--</span></span>
+        
+      </div>
+
+      <h1 class="article-title">2026，正义必胜</h1>
+
+      
+        <div class="article-tags">
+          
+            <a class="tag-chip" href="/tags/%E7%94%9F%E6%B4%BB/"># 生活</a>
+          
+        </div>
+      
+    </header>
+
+    <div class="article-content markdown-body">
+      <p>今年就这样走完了，前有西班牙顶着哨子捧杯，后有NiKo在科隆举起Major，最后是Fallen再度打造成了一个坚不可摧的队伍圆梦新加坡。回首往昔，不胜感慨。今天膜一下猩皇威武，写一下今年的观赛。</p>
+<span id="more"></span>
+
+<p>还记得2010年世界杯前，布拉特公开宣称要保护“梅西这样的球员”吗？还记得2022年卡塔尔，那一路吹到决赛的哨子吗？还记得2024年S14决赛，BLG跟T1打满五局，最后一局倒在终点线前吗？还记得NiKo一次次走到大赛门前，又一次次空手而归，被人叫作无冠之王吗？还记得1973年门罗和弗雷泽后场双枪，替尼克斯拿下的那个冠军吗？此后五十多年，麦迪逊广场花园再没升起过新的冠军旗。再往前一点，还记得2017年4月，OMG被一场漫长的暂停拖到深夜，Icon在微博上只写了四个字吗？正义必胜。</p>
+<p>——强权可以改变一场比赛，但改变不了比赛运行的道理。</p>
+<p>2010年那句“保护”，改变的是此后十几年的判罚尺度，让一个不跑无球、不顶对抗的人心安理得地吃掉全队的资源。2022年的哨子，改变的是一届世界杯的归属和剪辑方法，千万球迷从此把15秒的切片当成了足球本身。2024年那一局，改变的是2年以内的陈泽彬，没能改变MSI后干回来的他。</p>
+<hr>
+<p>2022年可以说成哨子太黑，2024年可以说成运气不在，但今年，从世界杯到科隆，从S赛到NBA到瓦，是真真正正，从技术到战术、从赛场到人心的全方位兑现。</p>
+<p>——靠西班牙中场一脚接一脚的传递，顶着判罚把比赛压在对手半场来实现； ——靠决赛120分钟5传1成功的真实数据，让赛博梅西在全世界面前现出原形； ——靠NiKo十年不倒、从不靠盘外招的坚持，在科隆补上那块迟到的Major来兑现； ——靠BLG一年又一年的磨合，把两年前倒下的那一局原样赢回来； ——靠尼克斯更厚的轮换、更硬的对抗、更完整的体系，把打无菌篮球的文班亚马拖进身体对抗，五十三年后重新问鼎；——靠LOUD无处不在的战术和道具配合来实现； ——靠普通人越来越紧的钱包、越来越清醒的眼睛，让瓜迪奥拉辞职，让EDG这四条野蛆散是满天蛆，让所有的绑架式爱国营销成为笑话。</p>
+<p>这是2017年那四个字诞生以来从来没有过的，赛场内外同步兑现。今年已经从根源上挑战了上行期留下的最基础的预设：只要数据好看、口号响亮、背景够硬，就能凌驾于比赛与人性之上。甚至可以说，那些被嘲笑了十几年的老实人——跑无球的、顶对抗的、闷头磨合的、一场一场死磕的——并不都是愚蠢的，并不全是颟顸的。他们早就看到了造神的问题，只是直到今年，结果才站到了他们这一边。</p>
+<p>别了，赛博梅西。历史的垃圾堆欢迎你。 别了，无菌篮球，靠魔球和移动挡拆撑起来的所谓体系该画上句号了。 别了，瓜迪奥拉、孔帕尼、马雷斯卡、阿尔特塔，八年前罗马送走了克鲁伊夫主义，今年轮到它的布道者们。 别了，所有的营销、所有的工匠，大众完美诠释了钱包和真相的关系。</p>
+<p>也许时代在倒退，这些群体得不到伟大二字的称谓；但是，没有炬火之时，那些发光的人，也许比我们想象的更强大。</p>
+<p>强大的西班牙，强大的NiKo，强大的BLG，强大的迈克-布朗，强大的Fallen。在存量时代的对抗强度下，依旧靠整体、靠坚持、靠把人当人赢下比赛的人，值得赞美。纵然丑恶更加丑恶，但是更多的人能够认清丑恶，至少在传播学意义上，这是一种进步。</p>
+<p>2018，真相年。 2026，正义必胜。</p>
+<hr>
+<h2 id="附：2026-关键赛事与文中典故客观录"><a href="#附：2026-关键赛事与文中典故客观录" class="headerlink" title="附：2026 关键赛事与文中典故客观录"></a>附：2026 关键赛事与文中典故客观录</h2><blockquote>
+<p>以下仅按公开赛果与历史资料补充文中提及的赛事时间、地点、比分与历史背景，供日后回看检索。</p>
+</blockquote>
+<h3 id="一、2026-年六大核心赛事记录"><a href="#一、2026-年六大核心赛事记录" class="headerlink" title="一、2026 年六大核心赛事记录"></a>一、2026 年六大核心赛事记录</h3><table>
+<thead>
+<tr>
+<th align="left">项目</th>
+<th align="left">赛事名称</th>
+<th align="left">时间 &#x2F; 地点</th>
+<th align="left">决赛赛果</th>
+<th align="left">关键客观背景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">篮球</td>
+<td align="left">2025–26 赛季 NBA 总决赛</td>
+<td align="left">2026 年 6 月 3 日—13 日</td>
+<td align="left">纽约尼克斯 <strong>4–1</strong> 圣安东尼奥马刺（G5 94–90）</td>
+<td align="left">主帅迈克·布朗于 2025 年 7 月 7 日出任尼克斯第 32 任主教练，常规赛率队取得 53 胜 29 负并先夺 2025 NBA 杯；杰伦·布伦森荣膺总决赛 MVP，尼克斯时隔 <strong>53 年</strong> 再夺总冠军。</td>
+</tr>
+<tr>
+<td align="left">足球</td>
+<td align="left">2026 美加墨世界杯决赛</td>
+<td align="left">2026 年 7 月 19 日 · 美国新泽西大都会人寿体育场</td>
+<td align="left">西班牙 <strong>1–0</strong> 阿根廷（加时）</td>
+<td align="left">费兰·托雷斯于加时赛第 106 分钟打入全场唯一进球，西班牙队史第二次捧起大力神杯。</td>
+</tr>
+<tr>
+<td align="left">CS2</td>
+<td align="left">IEM 科隆 Major 2026</td>
+<td align="left">2026 年 · 德国科隆朗盛竞技场（LANXESS arena）</td>
+<td align="left">Team Falcons <strong>3–0</strong> FURIA（13–8 &#x2F; 13–8 &#x2F; 13–8）</td>
+<td align="left">波黑步枪手 NiKo（Nikola Kovač）历经近十年、17 次 Major 征程，在科隆斩获个人职业生涯首座 Major 冠军奖杯。</td>
+</tr>
+<tr>
+<td align="left">无畏契约</td>
+<td align="left">VALORANT Champions 2026</td>
+<td align="left">2026 年 · 中国上海梅赛德斯-奔驰文化中心</td>
+<td align="left">LOUD <strong>3–1</strong> Team Vitality（13–11 &#x2F; 8–13 &#x2F; 13–5 &#x2F; 13–10）</td>
+<td align="left">巴西战队 LOUD 继 2022 年伊斯坦布尔站（3–1 击败 OpTic Gaming）后再度登顶，成为无畏契约史上首支两夺全球冠军赛的俱乐部。</td>
+</tr>
+<tr>
+<td align="left">英雄联盟</td>
+<td align="left">2026 全球总决赛（Worlds 2026）</td>
+<td align="left">2026 年 · 美国纽约布鲁克林巴克莱中心</td>
+<td align="left">BLG <strong>3–1</strong> Gen.G</td>
+<td align="left">BLG 在先丢一局后连扳三局夺得队史首冠，中单 Knight（卓定）荣膺总决赛 MVP；此冠终结 LCK 2022–2025 年的四连冠，为 LPL 带回 2021 年后的首座召唤师杯。</td>
+</tr>
+<tr>
+<td align="left">CS2</td>
+<td align="left">PGL 新加坡 Major 2026</td>
+<td align="left">2026 年 12 月 13 日 · 新加坡</td>
+<td align="left">FURIA <strong>3–1</strong> NAVI（13–5 &#x2F; 13–7 &#x2F; 8–13 &#x2F; 13–4）</td>
+<td align="left">巴西老将指挥 FalleN（Gabriel Toledo）率领 FURIA 夺得巴西俱乐部首座 Major 奖杯，这也是其自 2016 年两连冠（MLG 哥伦布、ESL One 科隆）十年后再获个人第三座 Major，并成为 CS 史上首位代表三家不同俱乐部赢下 Major 的选手。</td>
+</tr>
+</tbody></table>
+<h3 id="二、文中历史节点与典故备考"><a href="#二、文中历史节点与典故备考" class="headerlink" title="二、文中历史节点与典故备考"></a>二、文中历史节点与典故备考</h3><ul>
+<li><strong>1973 年纽约尼克斯总冠军</strong>：1972–73 赛季 NBA 总决赛中，由沃尔特·弗雷泽（Walt Frazier）与“珍珠”埃尔·门罗（Earl Monroe）搭档后场、威利斯·里德（Willis Reed）荣膺 FMVP 的尼克斯以 <strong>4–1</strong> 复仇洛杉矶湖人，拿下队史第二冠；此后麦迪逊广场花园经历了长达半个多世纪的冠军空窗，直至 2026 年方才重圆。</li>
+<li><strong>2017 年 4 月「正义必胜」典故</strong>：2017 年 4 月 LPL 春季赛季后赛八进四 OMG 对阵 IM 的首局较量中，OMG 在前期占优时遭遇长达数小时的设备故障暂停与重赛风波。暂停期间，OMG 中单 Icon（谢天宇）在个人微博写下“正义必胜”四字；最终 OMG 在 0–2 落后的局势下连追三局完成让二追三翻盘，这一典故遂广为流传。</li>
+<li><strong>2018 年 4 月 10 日欧冠罗马逆转巴塞罗那</strong>：2017–18 赛季欧冠四分之一决赛次回合，首回合客场 1–4 落后的罗马回到奥林匹克球场，凭借哲科闪击、德罗西点球以及马诺拉斯第 82 分钟的近门柱头球以 <strong>3–0</strong> 取胜，总比分 4–4 凭客场进球优势淘汰巴塞罗那。</li>
+<li><strong>NiKo 的十年 Major 追梦史</strong>：在 2026 年科隆夺冠前，NiKo 曾多次与 Major 奖杯擦肩而过——包括 2018 年 ELEAGUE 波士顿 Major（代表 FaZe 在决胜图 Inferno 加时 1–2 负于 Cloud9）、2021 年 PGL 斯德哥尔摩 Major（代表 G2 0–2 负于 NAVI）以及 2024 年上海 Major（四强止步）。</li>
+<li><strong>2024 年英雄联盟 S14 全球总决赛</strong>：2024 年 11 月 2 日于伦敦 O2 体育馆举行，BLG 与 T1 鏖战五局最终以 <strong>2–3</strong> 憾负，上单 Bin（陈泽彬）与全队倒在决胜局终点线前。</li>
+<li><strong>2026 年 5 月瓜迪奥拉离任曼城</strong>：2026 年 5 月，佩普·瓜迪奥拉正式宣布在 2025–26 赛季英超收官战后离开曼城主教练岗位，结束自 2016 年入主伊蒂哈德球场以来为期十年的执教任期。</li>
+</ul>
+
+    </div>
+
+    <nav class="post-nav" aria-label="前后文章">
+      
+        <a class="post-nav-item prev" href="/2099/05/08/%E8%87%AA%E9%A2%98/">
+          <span class="post-nav-label">← 较新一篇</span>
+          <span class="post-nav-title">自题</span>
+        </a>
+      
+      
+        <a class="post-nav-item next" href="/2026/12/28/%E6%9C%AC%E7%A7%91%E6%AF%95%E4%B8%9A%E8%AE%BA%E6%96%87/">
+          <span class="post-nav-label">较早一篇 →</span>
+          <span class="post-nav-title">本科毕业论文：乡下人进城后会怎样？——百年中国城乡变迁史中的《宝水》</span>
+        </a>
+      
+    </nav>
+  </article>
+</div>
+
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-quote">我本楚狂人，凤歌笑孔丘。</p>
+    <div class="footer-meta">
+      <span>© 2024–2026 M0rsyu</span>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+      <span class="dot">·</span>
+      <span>Theme <strong>Kasumiland</strong></span>
+      
+        <span class="dot">·</span>
+        <span id="busuanzi_container_site_pv" class="busuanzi-stat">访问量 <span id="busuanzi_value_site_pv">--</span></span>
+        <span class="dot">·</span>
+        <span id="busuanzi_container_site_uv" class="busuanzi-stat">访客 <span id="busuanzi_value_site_uv">--</span></span>
+      
+    </div>
+  </div>
+</footer>
+
+
+  <!-- 站内搜索弹窗 -->
+  
+  <div class="search-modal" id="search-modal" aria-hidden="true" role="dialog" aria-label="站内检索">
+    <div class="search-backdrop" id="search-backdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input type="text" id="search-input" placeholder="检索随笔、笔记、关键词… (ESC 关闭)" autocomplete="off">
+        <button type="button" class="search-close" id="search-close" aria-label="关闭搜索">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">输入关键词即可检索全站文章与笔记。</p>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- 虹咲学园成员左下角伴读立牌与贴纸（单图按屏宽加载，避免重复请求） -->
+  <div class="niji-dock" id="niji-dock" aria-label="虹咲成员伴读">
+    <div class="niji-bubble" id="niji-bubble"></div>
+    <button type="button" class="niji-figure-btn" id="niji-figure-btn" title="点击切换虹咲成员">
+      <img class="niji-avatar-img" id="niji-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="虹咲成员" decoding="async">
+    </button>
+    <div class="niji-meta">
+      <span class="niji-badge" id="niji-badge">樱坂雫</span>
+      <button type="button" class="niji-close" id="niji-close" title="隐藏角色" aria-label="隐藏虹咲角色">✕</button>
+    </div>
+  </div>
+  <button type="button" class="niji-wake" id="niji-wake" title="显示虹咲成员">🌈 虹咲</button>
+
+  <!-- 原创超轻量「中须霞 × 课桌」右下角看板娘 -->
+  
+  <div class="l2d-enhance" id="l2d-enhance" aria-live="polite">
+    <div class="l2d-bubble" id="l2d-bubble"></div>
+    <div class="l2d-tools" id="l2d-tools">
+      <button type="button" class="l2d-btn" id="l2d-say" title="听一句台词" aria-label="听一句台词">💬</button>
+      <button type="button" class="l2d-btn" id="l2d-theme" title="切换晴空/初雪模式" aria-label="切换昼夜模式">🌓</button>
+      <button type="button" class="l2d-btn" id="l2d-hide" title="收起看板娘" aria-label="收起看板娘">✕</button>
+    </div>
+    <button type="button" class="kasumi-desk-btn" id="kasumi-desk-btn" title="点一点中须霞切换表情♪" aria-label="与中须霞互动">
+      <img class="kasumi-desk-img" id="kasumi-desk-img" src="/img/kasumi-desk.png" alt="中须霞课桌看板娘" width="156" height="201" decoding="async">
+    </button>
+  </div>
+  <button type="button" class="l2d-wake" id="l2d-wake" title="唤出看板娘" aria-label="唤出看板娘">✨ 看板娘</button>
+  
+
+  <!-- 回到顶部 -->
+  <button type="button" class="back-to-top" id="back-to-top" title="回到顶部" aria-label="回到顶部">↑</button>
+
+  <script>
+    window.KASUMILAND_CONFIG = {
+      searchPath: "/search.xml",
+      quotes: ["とっておきの笑顔で Wonderhoy! 欢迎来到 Kasumiland。","所爱隔山海，山海皆可平。","どんな時も、夢が僕らの太陽さ。","下一站，早稻田——东西线 15000 系准点运行中。","百啭无人能解，因风飞过蔷薇。","Neo Sky, Neo Map！雨过天晴之后一定会有彩虹。","点击右上角可以切换「冬夜初雪」模式，体验 Snow Halation 的暖橙夜色哦。","慢慢走，欣赏啊！看累了长文记得喝口水休息一下。","“但我不能放歌”——可角落里的旋律还在。","欢迎点击顶部菜单栏的 CV 查看站主的个人简历！"]
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
+  
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  
+</body>
+</html>
