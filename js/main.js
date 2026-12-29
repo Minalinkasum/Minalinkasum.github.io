@@ -1002,9 +1002,11 @@
       { left: rightEdgeMin - 18, right: vw, top: vh - 335, bottom: vh } // 右下角中须霞与气泡区
     ];
     if (vw >= 1580) {
-      // 宽屏模式下：为左侧上下两位立牌及其头顶气泡预留净空
-      obstacles.push({ left: 0, right: 145, top: vh * 0.14, bottom: vh * 0.48 });
-      obstacles.push({ left: 0, right: 145, top: vh - 310, bottom: vh });
+      // 宽屏模式下：为左侧上下两位立牌及其头顶气泡（宽 225px）预留完整净空
+      obstacles.push({ left: 0, right: 265, top: vh * 0.12, bottom: vh * 0.25 }); // 上方角色气泡区
+      obstacles.push({ left: 0, right: 145, top: vh * 0.22, bottom: vh * 0.46 }); // 上方角色立牌
+      obstacles.push({ left: 0, right: 265, top: vh - 300, bottom: vh - 195 });  // 下方角色气泡区
+      obstacles.push({ left: 0, right: 145, top: vh - 220, bottom: vh });        // 下方角色立牌
     } else {
       // 常规屏：避开左侧上下两位 Q 版角色与气泡
       obstacles.push({ left: 0, right: 98, top: vh * 0.18, bottom: vh * 0.39 });
@@ -1016,17 +1018,16 @@
 
     if (vw >= 1580) {
       // 宽屏（如 1920×1080）：左右两侧留白宽裕，见缝插针错落分布于人物间隙与右侧空白
-      var leftInnerX = Math.min(leftEdgeMax - size - 16, 178);
+      var leftInnerX = Math.min(leftEdgeMax - size - 16, 184);
       var rightOuterX = vw - size - 24;
       var rightInnerX = Math.max(rightEdgeMin + 18, vw - size - 168);
       candidates = [
-        { side: 'left',  x: 28,           y: vh * 0.10 }, // 左上顶栏与上方人物之间
-        { side: 'left',  x: leftInnerX,   y: vh * 0.32 }, // 左侧人物与侧栏之间的宽留白
-        { side: 'left',  x: leftInnerX - 18, y: vh * 0.56 }, // 上下两位人物之间的空隙
-        { side: 'right', x: rightOuterX,  y: vh * 0.13 }, // 右上外缘
-        { side: 'right', x: rightInnerX,  y: vh * 0.29 }, // 右中内缘错落
-        { side: 'right', x: rightOuterX - 16, y: vh * 0.46 }, // 右下中须霞上方留白
-        { side: 'left',  x: leftInnerX + 6, y: vh * 0.80 } // 左下侧栏外侧缝隙
+        { side: 'left',  x: leftInnerX,      y: vh * 0.32 }, // 上方角色右侧留白
+        { side: 'left',  x: leftInnerX - 24, y: vh * 0.54 }, // 上下两位角色之间的开阔空隙
+        { side: 'left',  x: leftInnerX + 6,  y: vh - 118  }, // 下方角色脚侧留白（位于其气泡下方）
+        { side: 'right', x: rightOuterX,     y: vh * 0.13 }, // 右上外缘
+        { side: 'right', x: rightInnerX,     y: vh * 0.30 }, // 右中内缘错落
+        { side: 'right', x: rightOuterX - 16, y: vh * 0.47 } // 右下中须霞上方留白
       ];
     } else {
       // 常规屏（1241–1579px，如 1440×900）：见缝插针放入左右最外侧无遮挡留白带
