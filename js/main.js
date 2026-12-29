@@ -939,60 +939,20 @@
     }
   }
 
-  /* ==================== 9. 页面空白处随机点缀虹咲 13 成员个人标志（纯矢量内联 SVG） ==================== */
+  /* ==================== 9. 页面空白处随机点缀虹咲官网原版成员个人标志（c02mark–c13mark） ==================== */
   var nijiEmblemSpecs = [
-    {
-      idx: 0, label: '高咲侑 · 心形音符', color: '#4c9e78',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 30s-9.5-5.8-11.5-12C5 13.4 8 9 12.2 9c2.5 0 4.6 1.4 5.8 3.4C19.2 10.4 21.3 9 23.8 9 28 9 31 13.4 29.5 18 27.5 24.2 18 30 18 30z"/><path d="M19 22v-7.5l5-1.5v5.5"/><circle cx="17.2" cy="22.5" r="2"/></svg>'
-    },
-    {
-      idx: 1, label: '上原步梦 · 蝴蝶结', color: '#ed7d95',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 16.5L6.5 10.5c-1.8 3.8-1.8 8.2 0 12l9-6z"/><path d="M20.5 16.5l9-6c1.8 3.8 1.8 8.2 0 12l-9-6z"/><circle cx="18" cy="16.5" r="2.6"/><path d="M16.5 19l-3.5 9M19.5 19l3.5 9"/></svg>'
-    },
-    {
-      idx: 2, label: '中须霞 · 皇冠', color: '#d4b300',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25l3-13 6 5.5L18 9l3 8.5 6-5.5 3 13H6z"/><path d="M7.5 28.5h21"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="18" cy="7" r="1.3" fill="currentColor"/><circle cx="27" cy="10" r="1.2" fill="currentColor"/></svg>'
-    },
-    {
-      idx: 3, label: '樱坂雫 · 水滴', color: '#01b7ed',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5.5C18 5.5 8.5 16.5 8.5 22.5a9.5 9.5 0 0 0 19 0C27.5 16.5 18 5.5 18 5.5z"/><path d="M13.8 23.2a4.6 4.6 0 0 0 4.2 4.2"/></svg>'
-    },
-    {
-      idx: 4, label: '朝香果林 · 高跟鞋', color: '#485ec6',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10c2.5 5 6.5 9.5 12 11.5 3.8 1.4 7.5 1.5 10 3.2.8.6.5 2.3-1.2 2.3H18.5c-2.5 0-4.8-3.8-7.5-7V27H8V10z"/></svg>'
-    },
-    {
-      idx: 5, label: '宫下爱 · 击掌', color: '#ff5800',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20v-7.5a1.6 1.6 0 0 1 3.2 0V18M14.2 17v-7a1.6 1.6 0 0 1 3.2 0v7M17.4 17v-6.2a1.6 1.6 0 0 1 3.2 0V18M20.6 18v-4.5a1.6 1.6 0 0 1 3.2 0v7.5c0 4.5-3 7.5-7.2 7.5-3.8 0-6.8-2.4-7.8-6l-1.5-4.8a1.6 1.6 0 0 1 3-1l.7 2.3"/><path d="M7 7l2 2M29 7l-2 2M18 4.5v2.2"/></svg>'
-    },
-    {
-      idx: 6, label: '近江彼方 · 绵羊', color: '#a664a0',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 24.5h14.5a4.5 4.5 0 0 0 .8-8.9A5.4 5.4 0 0 0 16 12.2a4.6 4.6 0 0 0-7.2 3.8A4.3 4.3 0 0 0 11 24.5z"/><circle cx="11.5" cy="19.5" r="3.2"/><path d="M14 24.5V29M22 24.5V29M26 9.5h3l-3 3h3"/></svg>'
-    },
-    {
-      idx: 7, label: '优木雪菜 · 话筒', color: '#d81c2f',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22.5" cy="12.5" r="5.5"/><path d="M18.6 8.6l7.8 7.8M18.2 16.2L9.5 26a2 2 0 0 0 2.8 2.8l9.8-8.7"/><path d="M7 29.5c2 1.5 4.5 1.5 6.5 0"/></svg>'
-    },
-    {
-      idx: 8, label: '艾玛·维尔德 · 面包', color: '#78b85e',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 16.5C7 16 6 13.8 6.8 11.4 7.8 8.4 12.5 7 18 7s10.2 1.4 11.2 4.4c.8 2.4-.2 4.6-2.7 5.1v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11z"/><path d="M14 14.5v4M18 13.5v5.5M22 14.5v4"/></svg>'
-    },
-    {
-      idx: 9, label: '天王寺璃奈 · 璃奈板', color: '#8a95ad',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="24" height="20" rx="4"/><path d="M11.5 16l2.5 2-2.5 2M24.5 16l-2.5 2 2.5 2M15.5 22.5c1.4 1.3 3.6 1.3 5 0"/></svg>'
-    },
-    {
-      idx: 10, label: '三船栞子 · 书签', color: '#37b484',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7h14a2 2 0 0 1 2 2v21l-9-5.5L9 30V9a2 2 0 0 1 2-2z"/><circle cx="18" cy="13.5" r="1.8"/><path d="M18 15.3v4.2"/></svg>'
-    },
-    {
-      idx: 11, label: '米娅·泰勒 · 汉堡', color: '#9c9684',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5C7.5 11.2 12 8.5 18 8.5s10.5 2.7 10.5 8h-21z"/><path d="M6.5 20.5h23M8.5 24.5h19a2 2 0 0 1-2 2.5h-15a2 2 0 0 1-2-2.5z"/><circle cx="14" cy="12.5" r="0.8" fill="currentColor"/><circle cx="18" cy="11.5" r="0.8" fill="currentColor"/><circle cx="22" cy="12.5" r="0.8" fill="currentColor"/></svg>'
-    },
-    {
-      idx: 12, label: '钟岚珠 · 羽翼', color: '#e69893',
-      svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16C14 9 7 8 6.5 14c-.4 4.5 4.2 6.5 7.5 6-3 1.5-5 4.5-3.5 7.2 1.8 3 6.5 1 7.5-4.2"/><path d="M18 16c4-7 11-8 11.5-2 .4 4.5-4.2 6.5-7.5 6 3 1.5 5 4.5 3.5 7.2-1.8 3-6.5 1-7.5-4.2"/><path d="M18 11v15"/></svg>'
-    }
+    { idx: 1,  id: '02', label: '上原步梦 · 蝴蝶结' },
+    { idx: 2,  id: '03', label: '中须霞 · 皇冠' },
+    { idx: 3,  id: '04', label: '樱坂雫 · 水滴' },
+    { idx: 4,  id: '05', label: '朝香果林 · 高跟鞋' },
+    { idx: 5,  id: '06', label: '宫下爱 · 击掌' },
+    { idx: 6,  id: '07', label: '近江彼方 · 绵羊' },
+    { idx: 7,  id: '08', label: '优木雪菜 · 话筒' },
+    { idx: 8,  id: '09', label: '艾玛·维尔德 · 面包' },
+    { idx: 9,  id: '10', label: '天王寺璃奈 · 信号猫耳' },
+    { idx: 10, id: '11', label: '三船栞子 · 书签' },
+    { idx: 11, id: '12', label: '米娅·泰勒 · 礼帽兔耳' },
+    { idx: 12, id: '13', label: '钟岚珠 · 羽翼' }
   ];
 
   var emblemsLayer = document.getElementById('niji-emblems-layer');
@@ -1001,7 +961,7 @@
     if (!emblemsLayer || window.innerWidth <= 1240) return;
     emblemsLayer.innerHTML = '';
 
-    // Fisher-Yates 洗牌随机抽取 6 位成员标志点缀在左右两侧安全留白区
+    // Fisher-Yates 洗牌随机抽取 6 枚官网原版个人标志点缀在左右两侧安全留白区
     var pool = nijiEmblemSpecs.slice();
     for (var i = pool.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -1009,12 +969,12 @@
     }
     var chosen = pool.slice(0, 6);
     var slots = [
-      { side: 'left',  top: 15 + Math.random() * 5, offset: 14 + Math.random() * 14 },
-      { side: 'left',  top: 34 + Math.random() * 5, offset: 18 + Math.random() * 16 },
-      { side: 'left',  top: 52 + Math.random() * 5, offset: 14 + Math.random() * 14 },
-      { side: 'right', top: 15 + Math.random() * 5, offset: 14 + Math.random() * 14 },
-      { side: 'right', top: 34 + Math.random() * 5, offset: 18 + Math.random() * 16 },
-      { side: 'right', top: 51 + Math.random() * 5, offset: 14 + Math.random() * 14 }
+      { side: 'left',  top: 14 + Math.random() * 4, offset: 12 + Math.random() * 14 },
+      { side: 'left',  top: 32 + Math.random() * 4, offset: 14 + Math.random() * 14 },
+      { side: 'left',  top: 49 + Math.random() * 4, offset: 12 + Math.random() * 14 },
+      { side: 'right', top: 14 + Math.random() * 4, offset: 12 + Math.random() * 14 },
+      { side: 'right', top: 32 + Math.random() * 4, offset: 14 + Math.random() * 14 },
+      { side: 'right', top: 50 + Math.random() * 4, offset: 12 + Math.random() * 14 }
     ];
 
     chosen.forEach(function (spec, k) {
@@ -1024,12 +984,11 @@
       btn.className = 'niji-emblem side-' + pos.side;
       btn.style.top = pos.top.toFixed(1) + '%';
       btn.style[pos.side] = Math.round(pos.offset) + 'px';
-      btn.style.setProperty('--emblem-color', spec.color);
-      btn.style.setProperty('--emblem-rot', ((Math.random() - 0.5) * 20).toFixed(1) + 'deg');
+      btn.style.setProperty('--emblem-rot', ((Math.random() - 0.5) * 16).toFixed(1) + 'deg');
       btn.style.setProperty('--emblem-dur', (6.4 + Math.random() * 2.6).toFixed(1) + 's');
       btn.style.setProperty('--emblem-delay', (-Math.random() * 5).toFixed(1) + 's');
       btn.setAttribute('aria-label', spec.label);
-      btn.innerHTML = spec.svg + '<span class="niji-emblem-tip">' + spec.label + '</span>';
+      btn.innerHTML = '<img src="/img/niji/c' + spec.id + 'mark.png" alt="' + spec.label + '" width="34" height="34" loading="lazy" decoding="async"><span class="niji-emblem-tip">' + spec.label + '</span>';
 
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
