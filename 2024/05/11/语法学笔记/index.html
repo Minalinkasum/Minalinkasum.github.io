@@ -465,26 +465,25 @@
   </div>
   
 
-  <!-- 虹咲学园成员左下角双人伴读挂件（按屏宽加载，避免重复请求） -->
+  <!-- 虹咲学园成员左侧上下独立伴读（各自专属气泡，互不错位） -->
   <div class="niji-dock" id="niji-dock" aria-label="虹咲成员双人伴读">
-    <div class="niji-bubble" id="niji-bubble"></div>
-    <div class="niji-pair">
-      <div class="niji-slot">
-        <button type="button" class="niji-figure-btn" id="niji-figure-btn" title="点击切换第一位虹咲成员">
-          <img class="niji-avatar-img" id="niji-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="虹咲成员" decoding="async">
-        </button>
-        <div class="niji-meta">
-          <span class="niji-badge" id="niji-badge">樱坂雫</span>
-        </div>
+    <div class="niji-slot niji-slot-upper" id="niji-slot-0">
+      <div class="niji-bubble" id="niji-bubble-0" aria-live="polite"></div>
+      <button type="button" class="niji-figure-btn" id="niji-figure-btn" title="点击切换上方虹咲成员">
+        <img class="niji-avatar-img" id="niji-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="虹咲成员" decoding="async">
+      </button>
+      <div class="niji-meta">
+        <span class="niji-badge" id="niji-badge">樱坂雫</span>
       </div>
-      <div class="niji-slot niji-slot-alt">
-        <button type="button" class="niji-figure-btn" id="niji-figure-btn-1" title="点击切换第二位虹咲成员">
-          <img class="niji-avatar-img" id="niji-img-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="虹咲成员" decoding="async">
-        </button>
-        <div class="niji-meta">
-          <span class="niji-badge" id="niji-badge-1">优木雪菜</span>
-          <button type="button" class="niji-close" id="niji-close" title="收起虹咲伴读" aria-label="收起虹咲伴读">✕</button>
-        </div>
+    </div>
+    <div class="niji-slot niji-slot-lower niji-slot-alt" id="niji-slot-1">
+      <div class="niji-bubble" id="niji-bubble-1" aria-live="polite"></div>
+      <button type="button" class="niji-figure-btn" id="niji-figure-btn-1" title="点击切换下方虹咲成员">
+        <img class="niji-avatar-img" id="niji-img-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="虹咲成员" decoding="async">
+      </button>
+      <div class="niji-meta">
+        <span class="niji-badge" id="niji-badge-1">优木雪菜</span>
+        <button type="button" class="niji-close" id="niji-close" title="收起虹咲伴读" aria-label="收起虹咲伴读">✕</button>
       </div>
     </div>
   </div>

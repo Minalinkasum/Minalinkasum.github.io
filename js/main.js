@@ -759,26 +759,30 @@
   ];
 
   var nijiDock = document.getElementById('niji-dock');
-  var nijiBubble = document.getElementById('niji-bubble');
   var nijiClose = document.getElementById('niji-close');
   var nijiWake = document.getElementById('niji-wake');
   var nijiSlots = [
     {
+      el: document.getElementById('niji-slot-0'),
+      bubble: document.getElementById('niji-bubble-0'),
       btn: document.getElementById('niji-figure-btn'),
       img: document.getElementById('niji-img'),
       badge: document.getElementById('niji-badge'),
       idx: 3,
-      token: 0
+      token: 0,
+      timer: null
     },
     {
+      el: document.getElementById('niji-slot-1'),
+      bubble: document.getElementById('niji-bubble-1'),
       btn: document.getElementById('niji-figure-btn-1'),
       img: document.getElementById('niji-img-1'),
       badge: document.getElementById('niji-badge-1'),
       idx: 7,
-      token: 0
+      token: 0,
+      timer: null
     }
   ];
-  var nijiTimer = null;
 
   function useStandeeMode() {
     return window.innerWidth >= 1580;
@@ -803,7 +807,7 @@
 
   function pickMemberPairByPath() {
     var p = decodeURIComponent(window.location.pathname || '/');
-    if (p === '/' || p === '/index.html') return [3, 7];     // 樱坂雫 + 优木雪菜（首页双人）
+    if (p === '/' || p === '/index.html') return [3, 7];     // 上：樱坂雫，下：优木雪菜
     if (p.indexOf('/about') === 0) return [0, 1];            // 高咲侑 + 上原步梦
     if (p.indexOf('/archives') === 0) return [2, 10];        // 中须霞 + 三船栞子
     if (p.indexOf('/contact') === 0) return [9, 5];          // 天王寺璃奈 + 宫下爱
@@ -829,13 +833,23 @@
   nijiSlots[0].idx = initialPair[0];
   nijiSlots[1].idx = initialPair[1];
 
-  function showNijiBubble(text, duration, speaker) {
-    if (!nijiBubble || !text || document.body.classList.contains('niji-hidden')) return;
-    nijiBubble.textContent = speaker ? (speaker + '：' + text) : text;
-    nijiBubble.classList.add('is-visible');
-    if (nijiTimer) clearTimeout(nijiTimer);
-    nijiTimer = setTimeout(function () {
-      nijiBubble.classList.remove('is-visible');
+  function hideAllNijiBubbles() {
+    nijiSlots.forEach(function (s) {
+      if (s.timer) { clearTimeout(s.timer); s.timer = null; }
+      if (s.bubble) s.bubble.classList.remove('is-visible');
+    });
+  }
+
+  function showNijiBubble(slotIndex, text, duration) {
+    var slot = nijiSlots[slotIndex];
+    if (!slot || !slot.bubble || !text || document.body.classList.contains('niji-hidden')) return;
+    // 同时只保留当前说话角色的专属气泡，清晰对应绝不串位
+    hideAllNijiBubbles();
+    slot.bubble.textContent = text;
+    slot.bubble.classList.add('is-visible');
+    slot.timer = setTimeout(function () {
+      slot.bubble.classList.remove('is-visible');
+      slot.timer = null;
     }, duration || 4500);
   }
 
@@ -847,7 +861,7 @@
     var m = nijiMembers[slot.idx];
     var targetSrc = getNijiSrc(m);
 
-    // 预加载目标图像，确保图像加载完毕后再同步替换角色、名牌与台词气泡（杜绝词先人后）
+    // 预加载目标图像，确保图像加载完毕后再同步替换角色、名牌与该角色的专属气泡
     var loader = new Image();
     var applied = false;
     function applyAfterLoad() {
@@ -860,7 +874,7 @@
         slot.badge.style.setProperty('--niji-color', m.color);
       }
       if (showLine) {
-        showNijiBubble(pickRandomLine(m), 4500, m.name);
+        showNijiBubble(slotIndex, pickRandomLine(m), 4500);
       }
       preloadNiji((slot.idx + 1) % nijiMembers.length);
     }
@@ -889,11 +903,9 @@
       try { localStorage.setItem('kasumiland-niji-hidden', '0'); } catch (err) {}
     }
     if (nijiSlots[0].idx === memberIdx) {
-      var m0 = nijiMembers[memberIdx];
-      showNijiBubble(pickRandomLine(m0), 4500, m0.name);
+      showNijiBubble(0, pickRandomLine(nijiMembers[memberIdx]), 4500);
     } else if (nijiSlots[1].idx === memberIdx) {
-      var m1 = nijiMembers[memberIdx];
-      showNijiBubble(pickRandomLine(m1), 4500, m1.name);
+      showNijiBubble(1, pickRandomLine(nijiMembers[memberIdx]), 4500);
     } else {
       renderNijiSlot(1, memberIdx, true);
     }
@@ -906,7 +918,7 @@
   } catch (e) {}
 
   if (nijiDock && window.innerWidth > 1080) {
-    // 进入页面同步加载左右双人伴读，并由第一位成员送出随机欢迎词
+    // 进入页面同步加载上下两位伴读，上方角色送出开场随机台词
     renderNijiSlot(0, nijiSlots[0].idx, true);
     renderNijiSlot(1, nijiSlots[1].idx, false);
 
@@ -922,8 +934,7 @@
     if (nijiClose) {
       nijiClose.addEventListener('click', function (e) {
         e.stopPropagation();
-        if (nijiTimer) clearTimeout(nijiTimer);
-        if (nijiBubble) nijiBubble.classList.remove('is-visible');
+        hideAllNijiBubbles();
         document.body.classList.add('niji-hidden');
         try { localStorage.setItem('kasumiland-niji-hidden', '1'); } catch (err) {}
       });
@@ -939,7 +950,7 @@
     }
   }
 
-  /* ==================== 9. 页面空白处随机点缀虹咲官网原版成员个人标志（c02mark–c13mark） ==================== */
+  /* ==================== 9. 页面空白处随机点缀虹咲官网原版成员个人标志（几何避让见缝插针） ==================== */
   var nijiEmblemSpecs = [
     { idx: 1,  id: '02', label: '上原步梦 · 蝴蝶结' },
     { idx: 2,  id: '03', label: '中须霞 · 皇冠' },
@@ -956,37 +967,105 @@
   ];
 
   var emblemsLayer = document.getElementById('niji-emblems-layer');
+  var chosenEmblems = null;
 
-  function renderMarginEmblems() {
-    if (!emblemsLayer || window.innerWidth <= 1240) return;
-    emblemsLayer.innerHTML = '';
-
-    // Fisher-Yates 洗牌随机抽取 6 枚官网原版个人标志点缀在左右两侧安全留白区
+  function pickRandomEmblems() {
     var pool = nijiEmblemSpecs.slice();
     for (var i = pool.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
-    var chosen = pool.slice(0, 6);
-    var slots = [
-      { side: 'left',  top: 14 + Math.random() * 4, offset: 12 + Math.random() * 14 },
-      { side: 'left',  top: 32 + Math.random() * 4, offset: 14 + Math.random() * 14 },
-      { side: 'left',  top: 49 + Math.random() * 4, offset: 12 + Math.random() * 14 },
-      { side: 'right', top: 14 + Math.random() * 4, offset: 12 + Math.random() * 14 },
-      { side: 'right', top: 32 + Math.random() * 4, offset: 14 + Math.random() * 14 },
-      { side: 'right', top: 50 + Math.random() * 4, offset: 12 + Math.random() * 14 }
-    ];
+    return pool;
+  }
 
-    chosen.forEach(function (spec, k) {
-      var pos = slots[k];
+  function rectsOverlap(a, b, pad) {
+    return !(a.right + pad < b.left || a.left - pad > b.right || a.bottom + pad < b.top || a.top - pad > b.bottom);
+  }
+
+  function renderMarginEmblems() {
+    if (!emblemsLayer) return;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    emblemsLayer.innerHTML = '';
+    if (vw <= 1240 || vh < 560) return;
+
+    if (!chosenEmblems) chosenEmblems = pickRandomEmblems();
+
+    // 一次性读取安全边界与避让区（零重排抖动）：顶栏、主体容器、左右伴读/看板娘及其气泡区
+    var container = document.querySelector('.site-container');
+    var cRect = container ? container.getBoundingClientRect() : { left: 80, right: vw - 80 };
+    var leftEdgeMax = Math.max(0, cRect.left + 12);
+    var rightEdgeMin = Math.min(vw, cRect.right - 12);
+
+    var obstacles = [
+      { left: 0, right: vw, top: 0, bottom: 78 }, // 顶部导航栏
+      { left: rightEdgeMin - 18, right: vw, top: vh - 335, bottom: vh } // 右下角中须霞与气泡区
+    ];
+    if (vw >= 1580) {
+      // 宽屏模式下：为左侧上下两位立牌及其头顶气泡预留净空
+      obstacles.push({ left: 0, right: 145, top: vh * 0.14, bottom: vh * 0.48 });
+      obstacles.push({ left: 0, right: 145, top: vh - 310, bottom: vh });
+    } else {
+      // 常规屏：避开左侧上下两位 Q 版角色与气泡
+      obstacles.push({ left: 0, right: 98, top: vh * 0.18, bottom: vh * 0.39 });
+      obstacles.push({ left: 0, right: 98, top: vh - 175, bottom: vh });
+    }
+
+    var size = 40;
+    var candidates = [];
+
+    if (vw >= 1580) {
+      // 宽屏（如 1920×1080）：左右两侧留白宽裕，见缝插针错落分布于人物间隙与右侧空白
+      var leftInnerX = Math.min(leftEdgeMax - size - 16, 178);
+      var rightOuterX = vw - size - 24;
+      var rightInnerX = Math.max(rightEdgeMin + 18, vw - size - 168);
+      candidates = [
+        { side: 'left',  x: 28,           y: vh * 0.10 }, // 左上顶栏与上方人物之间
+        { side: 'left',  x: leftInnerX,   y: vh * 0.32 }, // 左侧人物与侧栏之间的宽留白
+        { side: 'left',  x: leftInnerX - 18, y: vh * 0.56 }, // 上下两位人物之间的空隙
+        { side: 'right', x: rightOuterX,  y: vh * 0.13 }, // 右上外缘
+        { side: 'right', x: rightInnerX,  y: vh * 0.29 }, // 右中内缘错落
+        { side: 'right', x: rightOuterX - 16, y: vh * 0.46 }, // 右下中须霞上方留白
+        { side: 'left',  x: leftInnerX + 6, y: vh * 0.80 } // 左下侧栏外侧缝隙
+      ];
+    } else {
+      // 常规屏（1241–1579px，如 1440×900）：见缝插针放入左右最外侧无遮挡留白带
+      var rx = vw - size - 12;
+      candidates = [
+        { side: 'left',  x: 12, y: vh * 0.11 }, // 左上顶栏下方
+        { side: 'left',  x: 12, y: vh * 0.49 }, // 左中上下两位角色之间
+        { side: 'left',  x: 12, y: vh * 0.65 }, // 左下角色上方空隙
+        { side: 'right', x: rx, y: vh * 0.14 }, // 右上
+        { side: 'right', x: rx, y: vh * 0.33 }, // 右中
+        { side: 'right', x: rx, y: vh * 0.50 }  // 右中下（中须霞上方）
+      ];
+    }
+
+    var placed = [];
+    var frag = document.createDocumentFragment();
+    var specIdx = 0;
+
+    candidates.forEach(function (pt) {
+      if (specIdx >= chosenEmblems.length) return;
+      var box = { left: pt.x, top: pt.y, right: pt.x + size, bottom: pt.y + size };
+      if (box.left < 6 || box.right > vw - 6 || box.top < 74 || box.bottom > vh - 16) return;
+      for (var oi = 0; oi < obstacles.length; oi++) {
+        if (rectsOverlap(box, obstacles[oi], 10)) return;
+      }
+      for (var pi = 0; pi < placed.length; pi++) {
+        if (rectsOverlap(box, placed[pi], 18)) return;
+      }
+
+      placed.push(box);
+      var spec = chosenEmblems[specIdx++];
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'niji-emblem side-' + pos.side;
-      btn.style.top = pos.top.toFixed(1) + '%';
-      btn.style[pos.side] = Math.round(pos.offset) + 'px';
-      btn.style.setProperty('--emblem-rot', ((Math.random() - 0.5) * 16).toFixed(1) + 'deg');
-      btn.style.setProperty('--emblem-dur', (6.4 + Math.random() * 2.6).toFixed(1) + 's');
-      btn.style.setProperty('--emblem-delay', (-Math.random() * 5).toFixed(1) + 's');
+      btn.className = 'niji-emblem side-' + pt.side;
+      btn.style.left = Math.round(pt.x) + 'px';
+      btn.style.top = Math.round(pt.y) + 'px';
+      btn.style.setProperty('--emblem-rot', (((specIdx * 7) % 15) - 7) + 'deg');
+      btn.style.setProperty('--emblem-dur', (6.4 + (specIdx % 4) * 0.7).toFixed(1) + 's');
+      btn.style.setProperty('--emblem-delay', (-(specIdx * 0.9)).toFixed(1) + 's');
       btn.setAttribute('aria-label', spec.label);
       btn.innerHTML = '<img src="/img/niji/c' + spec.id + 'mark.png" alt="' + spec.label + '" width="34" height="34" loading="lazy" decoding="async"><span class="niji-emblem-tip">' + spec.label + '</span>';
 
@@ -997,11 +1076,18 @@
         btn.classList.add('is-popped');
         summonNijiMember(spec.idx);
       });
-      emblemsLayer.appendChild(btn);
+      frag.appendChild(btn);
     });
+
+    emblemsLayer.appendChild(frag);
   }
 
   renderMarginEmblems();
+  var emblemResizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (emblemResizeTimer) clearTimeout(emblemResizeTimer);
+    emblemResizeTimer = setTimeout(renderMarginEmblems, 220);
+  }, { passive: true });
 
   /* ==================== 10. 前端高级感微交互（微光跟随 / 沉浸阅读 / 进场浮现 / 轻点星芒） ==================== */
   // 10.1 文章卡片极光微光光标跟随（rAF 节流，纯 CSS 变量，零重排）

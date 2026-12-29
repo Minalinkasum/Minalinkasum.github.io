@@ -1533,18 +1533,37 @@ body.l2d-hidden .back-to-top {
    ========================================================================== */
 .niji-dock {
   position: fixed;
-  left: 12px;
-  bottom: 12px;
+  inset: 0;
   z-index: 820;
+  pointer-events: none;
+  font-family: var(--font-heiti);
+}
+
+.niji-slot {
+  position: fixed;
+  left: 12px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  font-family: var(--font-heiti);
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
 }
 
-body.niji-hidden .niji-dock {
+.niji-slot-upper {
+  top: 25vh;
+}
+
+.niji-slot-lower {
+  bottom: 20px;
+}
+
+.niji-slot .niji-figure-btn,
+.niji-slot .niji-meta {
+  pointer-events: auto;
+}
+
+body.niji-hidden .niji-slot {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1555,22 +1574,12 @@ body.niji-hidden .niji-dock * {
   pointer-events: none !important;
 }
 
-.niji-pair {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.niji-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
 .niji-bubble {
-  max-width: 235px;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: 225px;
   padding: 8px 12px;
   border-radius: 12px 12px 12px 2px;
   background: var(--paper-glass);
@@ -1583,6 +1592,7 @@ body.niji-hidden .niji-dock * {
   transform: translateY(6px);
   transition: opacity 0.22s ease, transform 0.22s ease;
   pointer-events: none;
+  z-index: 5;
 }
 
 .niji-bubble.is-visible {
@@ -1618,8 +1628,8 @@ body.niji-hidden .niji-dock * {
 }
 
 .niji-avatar-img {
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
   filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.15));
   animation: nijiFloat 4.2s ease-in-out infinite;
@@ -1633,9 +1643,21 @@ body.niji-hidden .niji-dock * {
 }
 
 @media (min-width: 1580px) {
+  .niji-slot {
+    left: 24px;
+  }
+
+  .niji-slot-upper {
+    top: 23vh;
+  }
+
+  .niji-slot-lower {
+    bottom: 24px;
+  }
+
   .niji-avatar-img {
     width: auto;
-    height: 132px;
+    height: 150px;
     filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.17));
     animation: nijiFloat 4.5s ease-in-out infinite;
   }
