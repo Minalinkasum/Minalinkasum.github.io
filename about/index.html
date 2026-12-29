@@ -37,6 +37,9 @@
 
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
+  <!-- 页面两侧空白处随机点缀虹咲 13 位成员极简矢量标志 -->
+  <div class="niji-emblems-layer" id="niji-emblems-layer" aria-hidden="true"></div>
+
   <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
@@ -171,15 +174,27 @@
   </div>
   
 
-  <!-- 虹咲学园成员左下角伴读立牌与贴纸（单图按屏宽加载，避免重复请求） -->
-  <div class="niji-dock" id="niji-dock" aria-label="虹咲成员伴读">
+  <!-- 虹咲学园成员左下角双人伴读挂件（按屏宽加载，避免重复请求） -->
+  <div class="niji-dock" id="niji-dock" aria-label="虹咲成员双人伴读">
     <div class="niji-bubble" id="niji-bubble"></div>
-    <button type="button" class="niji-figure-btn" id="niji-figure-btn" title="点击切换虹咲成员">
-      <img class="niji-avatar-img" id="niji-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="虹咲成员" decoding="async">
-    </button>
-    <div class="niji-meta">
-      <span class="niji-badge" id="niji-badge">樱坂雫</span>
-      <button type="button" class="niji-close" id="niji-close" title="隐藏角色" aria-label="隐藏虹咲角色">✕</button>
+    <div class="niji-pair">
+      <div class="niji-slot">
+        <button type="button" class="niji-figure-btn" id="niji-figure-btn" title="点击切换第一位虹咲成员">
+          <img class="niji-avatar-img" id="niji-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="虹咲成员" decoding="async">
+        </button>
+        <div class="niji-meta">
+          <span class="niji-badge" id="niji-badge">樱坂雫</span>
+        </div>
+      </div>
+      <div class="niji-slot niji-slot-alt">
+        <button type="button" class="niji-figure-btn" id="niji-figure-btn-1" title="点击切换第二位虹咲成员">
+          <img class="niji-avatar-img" id="niji-img-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="虹咲成员" decoding="async">
+        </button>
+        <div class="niji-meta">
+          <span class="niji-badge" id="niji-badge-1">优木雪菜</span>
+          <button type="button" class="niji-close" id="niji-close" title="收起虹咲伴读" aria-label="收起虹咲伴读">✕</button>
+        </div>
+      </div>
     </div>
   </div>
   <button type="button" class="niji-wake" id="niji-wake" title="显示虹咲成员">🌈 虹咲</button>

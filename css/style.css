@@ -19,6 +19,7 @@
   --accent-soft: rgba(0, 155, 191, 0.11);
   --gold: #c98a1a;            /* 中须霞柔和琥珀黄 */
   --gold-soft: rgba(201, 138, 26, 0.14);
+  --sheen-color: rgba(0, 155, 191, 0.075);
   --quote-bg: rgba(244, 236, 218, 0.82);
   --code-bg: #efe7d6;
   --shadow-sm: 0 2px 12px rgba(55, 45, 28, 0.06);
@@ -50,6 +51,7 @@ html[data-theme="dark"] {
   --accent-soft: rgba(245, 158, 11, 0.16);
   --gold: #60a5fa;
   --gold-soft: rgba(96, 165, 250, 0.16);
+  --sheen-color: rgba(245, 158, 11, 0.095);
   --quote-bg: rgba(34, 38, 46, 0.85);
   --code-bg: #22262e;
   --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.32);
@@ -535,13 +537,38 @@ html[data-theme="dark"] .theme-icon-moon { display: inline; }
 
 .post-card {
   position: relative;
+  overflow: hidden;
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 26px 30px;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), border-color 0.12s ease, background-color 0.12s ease;
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), border-color 0.12s ease, background-color 0.12s ease, opacity 0.42s ease;
   will-change: transform;
+}
+
+.post-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--sheen-color), transparent 68%);
+  transition: opacity 0.24s ease;
+}
+
+.post-card:hover::after {
+  opacity: 1;
+}
+
+.post-card.is-reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.post-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .post-card:hover {
@@ -1502,29 +1529,47 @@ body.l2d-hidden .back-to-top {
 }
 
 /* ==========================================================================
-   虹咲学园成员左下角伴读挂件 & 四周点缀
+   虹咲学园成员左下角双人伴读挂件 & 页面空白处 13 成员个人标志点缀
    ========================================================================== */
 .niji-dock {
   position: fixed;
-  left: 16px;
-  bottom: 16px;
+  left: 14px;
+  bottom: 14px;
   z-index: 820;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
   font-family: var(--font-heiti);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
 }
 
 body.niji-hidden .niji-dock {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(14px);
 }
 
+body.niji-hidden .niji-dock * {
+  pointer-events: none !important;
+}
+
+.niji-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.niji-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
 .niji-bubble {
-  max-width: 210px;
+  max-width: 235px;
   padding: 8px 12px;
   border-radius: 12px 12px 12px 2px;
   background: var(--paper-glass);
@@ -1550,30 +1595,47 @@ body.niji-hidden .niji-dock {
   background: transparent;
   padding: 0;
   cursor: pointer;
+  outline: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform 0.25s ease;
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.niji-figure-btn:focus {
+  outline: none;
+}
+
+.niji-figure-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
 }
 
 .niji-figure-btn:hover {
-  transform: translateY(-4px) scale(1.03);
+  transform: translateY(-4px) scale(1.04);
 }
 
 .niji-avatar-img {
-  width: 82px;
-  height: 82px;
+  width: 72px;
+  height: 72px;
   object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.16));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
   animation: nijiFloat 4.2s ease-in-out infinite;
   transition: opacity 0.18s ease;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-@media (min-width: 1480px) {
+.niji-slot-alt .niji-avatar-img {
+  animation-delay: -2.1s;
+}
+
+@media (min-width: 1580px) {
   .niji-avatar-img {
     width: auto;
-    height: 205px;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.18));
+    height: 162px;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.17));
     animation: nijiFloat 4.5s ease-in-out infinite;
   }
 }
@@ -1587,7 +1649,7 @@ body.niji-hidden .niji-dock {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 8px 3px 10px;
+  padding: 2px 8px 2px 9px;
   border-radius: 999px;
   background: var(--paper-glass);
   border: 1px solid var(--border-strong);
@@ -1595,21 +1657,23 @@ body.niji-hidden .niji-dock {
 }
 
 .niji-badge {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--ink);
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
 }
 
 .niji-badge::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--niji-color, #e7d600);
+  background: var(--niji-color, #01b7ed);
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .niji-close {
@@ -1630,12 +1694,12 @@ body.niji-hidden .niji-dock {
   position: fixed;
   left: 16px;
   bottom: 20px;
-  z-index: 820;
+  z-index: 840;
   display: none;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--paper);
+  background: var(--paper-solid);
   color: var(--ink-soft);
   font-family: var(--font-heiti);
   font-size: 0.78rem;
@@ -1647,6 +1711,189 @@ body.niji-hidden .niji-wake {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+/* 页面两侧空白处：虹咲 13 成员极简矢量标志点缀 */
+.niji-emblems-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.25s ease;
+}
+
+.niji-emblem {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--emblem-color, var(--accent));
+  opacity: 0.27;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(var(--emblem-rot, 0deg));
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.2, 0, 0, 1), filter 0.22s ease;
+  animation: emblemFloat var(--emblem-dur, 7.2s) ease-in-out infinite;
+  animation-delay: var(--emblem-delay, 0s);
+}
+
+html[data-theme="dark"] .niji-emblem {
+  opacity: 0.34;
+}
+
+.niji-emblem svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.niji-emblem:hover,
+.niji-emblem:focus-visible {
+  opacity: 0.96;
+  animation-play-state: paused;
+  transform: scale(1.18) rotate(0deg);
+  filter: drop-shadow(0 3px 10px color-mix(in srgb, var(--emblem-color, #009bbf) 38%, transparent));
+  z-index: 10;
+}
+
+.niji-emblem.is-popped {
+  animation: emblemPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.niji-emblem-tip {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) scale(0.94);
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--paper-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-family: var(--font-heiti);
+  font-size: 0.72rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.niji-emblem.side-left .niji-emblem-tip {
+  left: 38px;
+}
+
+.niji-emblem.side-right .niji-emblem-tip {
+  right: 38px;
+}
+
+.niji-emblem:hover .niji-emblem-tip,
+.niji-emblem:focus-visible .niji-emblem-tip {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+@keyframes emblemFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -6px; }
+}
+
+@keyframes emblemPop {
+  0% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(1.32) rotate(-8deg); }
+  100% { transform: scale(1.16) rotate(0deg); }
+}
+
+@media (max-width: 1240px) {
+  .niji-emblems-layer {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   专注阅读模式 & 轻点星芒微交互
+   ========================================================================== */
+.focus-mode-btn {
+  margin-left: auto;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-family: var(--font-heiti);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.focus-mode-btn:hover,
+.focus-mode-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+body.reading-focus .toc-sidebar,
+body.reading-focus .niji-dock,
+body.reading-focus .niji-wake,
+body.reading-focus .l2d-enhance,
+body.reading-focus .l2d-wake,
+body.reading-focus .niji-emblems-layer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body.reading-focus .article-layout.has-toc {
+  grid-template-columns: minmax(0, 880px);
+  justify-content: center;
+}
+
+body.reading-focus .toc-sidebar {
+  display: none;
+}
+
+/* 轻点星芒微交互（纯 CSS，0.46s 自动销毁） */
+.click-sparkle {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  pointer-events: none;
+  z-index: 1200;
+  color: var(--sparkle-color, var(--accent));
+  animation: sparkleBurst 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.click-sparkle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes sparkleBurst {
+  0% { opacity: 0.92; transform: scale(0.35) rotate(0deg); }
+  55% { opacity: 0.78; transform: scale(1.08) rotate(28deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(48deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .niji-emblem,
+  .niji-avatar-img,
+  .kasumi-desk-img {
+    animation: none !important;
+  }
+  .click-sparkle {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================
