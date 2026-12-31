@@ -8,6 +8,7 @@
   <meta name="description" content="百啭无人能解，因风飞过蔷薇。">
   <meta name="author" content="M0rsyu">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" as="image" href="/img/tozai-avatar.jpg">
   <link rel="stylesheet" href="/css/style.css">
   <script>
     (function () {
@@ -85,8 +86,13 @@
         </button>
       
       <button type="button" class="icon-btn theme-toggle" id="theme-toggle" title="切换晴空 / 冬夜初雪模式" aria-label="切换色彩模式">
-        <span class="theme-icon-sun" aria-hidden="true">☀</span>
-        <span class="theme-icon-moon" aria-hidden="true">❄</span>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
       </button>
       <button type="button" class="icon-btn nav-toggle" id="nav-toggle" title="展开菜单" aria-label="展开菜单" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -130,9 +136,6 @@
           <span>预计阅读 33 mins.</span>
         
         
-          <span class="meta-sep">·</span>
-          <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv">--</span></span>
-        
         <button type="button" class="focus-mode-btn" id="focus-mode-btn" title="隐藏侧栏与装饰挂件，沉浸阅读正文" aria-pressed="false">专注阅读</button>
       </div>
 
@@ -155,7 +158,7 @@
 <p>Fall 2026</p>
 <p>16:15-17:50 周二</p>
 <p>16:15-17:50 周三 &#x2F; 紫金港北 2-114 教室</p>
-<h3 id="张逸旻-特聘研究员"><a href="#张逸旻-特聘研究员" class="headerlink" title="张逸旻 特聘研究员"></a>张逸旻 特聘研究员</h3><p>联系方式: <a href="mailto:&#x79;&#105;&#x6d;&#x69;&#x6e;&#64;&#122;&#106;&#117;&#46;&#101;&#100;&#x75;&#46;&#99;&#x6e;">&#x79;&#105;&#x6d;&#x69;&#x6e;&#64;&#122;&#106;&#117;&#46;&#101;&#100;&#x75;&#46;&#99;&#x6e;</a></p>
+<h3 id="张逸旻-特聘研究员"><a href="#张逸旻-特聘研究员" class="headerlink" title="张逸旻 特聘研究员"></a>张逸旻 特聘研究员</h3><p>联系方式: <a href="mailto:&#x79;&#x69;&#x6d;&#105;&#x6e;&#x40;&#122;&#106;&#117;&#x2e;&#101;&#100;&#x75;&#46;&#x63;&#110;">&#x79;&#x69;&#x6d;&#105;&#x6e;&#x40;&#122;&#106;&#117;&#x2e;&#101;&#100;&#x75;&#46;&#x63;&#110;</a></p>
 <h3 id="Syllabus"><a href="#Syllabus" class="headerlink" title="Syllabus"></a>Syllabus</h3><h3 id="课程说明"><a href="#课程说明" class="headerlink" title="课程说明"></a>课程说明</h3><h3 id="课程总览"><a href="#课程总览" class="headerlink" title="课程总览"></a>课程总览</h3><p>与外国小说（散文）或汉语诗词相较，外国诗歌在多数人的语言记忆中，更像是一个迟来者。从汉语发展史的角度看，外国诗歌的引介与白话文新诗的生长，几乎共时地交叠于一个词汇体系。作为一名合格的汉语读者，对外国诗歌及其诗学文化的认知，在某种程度上是领略与审美汉语现代诗歌的重要条件。本课程试图引导同学们学会读诗的方法，从切近我们日常生活的专题入门，探讨外国诗歌的意象、用韵、审美趣味、智识取向等方面，就每个具体文本来思考人们喜欢读诗的原因、也找到自己喜欢读诗的可能性。</p>
 <p>总体而言，希望你学会如何阅读和品鉴外国诗歌；与此同时，磨练文学解读的学术眼光，培养与诗歌的亲密关系，让诗成为你个人语言的携带物。</p>
 <h3 id="课程日历"><a href="#课程日历" class="headerlink" title="课程日历"></a>课程日历</h3><p>Week 1 课程前言</p>
@@ -236,7 +239,7 @@
 <p>定时地通报最新情况、发布通知。任何同学,请通过钉钉来负责你对课程信息的更新与知情。</p>
 <p>如果你错过了什么课堂内容,或者有任何的疑问或担忧,请与你的同伴沟通,或在课后与我当</p>
 <p>面交流。此外,这门课的考勤、课堂参与度登记、作业的收发等工作也将完全由助教完成,她</p>
-<p>还将提供与评分有关的咨询,你可以通过电子邮件联系她(<a href="mailto:&#x6d;&#x69;&#x6e;&#103;&#108;&#101;&#x40;&#122;&#106;&#117;&#x2e;&#101;&#x64;&#117;&#x2e;&#99;&#x6e;">&#x6d;&#x69;&#x6e;&#103;&#108;&#101;&#x40;&#122;&#106;&#117;&#x2e;&#101;&#x64;&#117;&#x2e;&#99;&#x6e;</a>)。</p>
+<p>还将提供与评分有关的咨询,你可以通过电子邮件联系她(<a href="mailto:&#x6d;&#105;&#110;&#x67;&#x6c;&#101;&#x40;&#122;&#x6a;&#x75;&#46;&#101;&#100;&#117;&#x2e;&#x63;&#110;">&#x6d;&#105;&#110;&#x67;&#x6c;&#101;&#x40;&#122;&#x6a;&#x75;&#46;&#101;&#100;&#117;&#x2e;&#x63;&#110;</a>)。</p>
 <p>特殊诉求</p>
 <p>如果你有任何无法克服的问题,以至于这门课的要求对你形成了不可能完成的挑战,请尽快让</p>
 <p>我知道。我将尽我所能来帮助你解决问题。请勿等到学期末才告知任何早就可以告知的特殊情</p>
@@ -1100,11 +1103,6 @@
       <span class="dot">·</span>
       <span>Theme <strong>Kasumiland</strong></span>
       
-        <span class="dot">·</span>
-        <span id="busuanzi_container_site_pv" class="busuanzi-stat">访问量 <span id="busuanzi_value_site_pv">--</span></span>
-        <span class="dot">·</span>
-        <span id="busuanzi_container_site_uv" class="busuanzi-stat">访客 <span id="busuanzi_value_site_uv">--</span></span>
-      
     </div>
   </div>
 </footer>
@@ -1152,22 +1150,22 @@
       </div>
     </div>
   </div>
-  <button type="button" class="niji-wake" id="niji-wake" title="显示虹咲成员">🌈 虹咲</button>
+  <button type="button" class="niji-wake" id="niji-wake" title="显示虹咲成员">虹咲</button>
 
   <!-- 原创超轻量「中须霞 × 课桌」右下角看板娘 -->
   
   <div class="l2d-enhance" id="l2d-enhance" aria-live="polite">
     <div class="l2d-bubble" id="l2d-bubble"></div>
     <div class="l2d-tools" id="l2d-tools">
-      <button type="button" class="l2d-btn" id="l2d-say" title="听一句台词" aria-label="听一句台词">💬</button>
-      <button type="button" class="l2d-btn" id="l2d-theme" title="切换晴空/初雪模式" aria-label="切换昼夜模式">🌓</button>
-      <button type="button" class="l2d-btn" id="l2d-hide" title="收起看板娘" aria-label="收起看板娘">✕</button>
+      <button type="button" class="l2d-btn l2d-btn-text" id="l2d-say" title="听一句台词" aria-label="听一句台词">台词</button>
+      <button type="button" class="l2d-btn l2d-btn-text" id="l2d-theme" title="切换晴空/初雪模式" aria-label="切换昼夜模式">昼夜</button>
+      <button type="button" class="l2d-btn" id="l2d-hide" title="收起看板娘" aria-label="收起看板娘">×</button>
     </div>
-    <button type="button" class="kasumi-desk-btn" id="kasumi-desk-btn" title="点一点中须霞切换表情♪" aria-label="与中须霞互动">
+    <button type="button" class="kasumi-desk-btn" id="kasumi-desk-btn" title="点击切换中须霞表情" aria-label="与中须霞互动">
       <img class="kasumi-desk-img" id="kasumi-desk-img" src="/img/kasumi-desk.png" alt="中须霞课桌看板娘" width="156" height="201" decoding="async">
     </button>
   </div>
-  <button type="button" class="l2d-wake" id="l2d-wake" title="唤出看板娘" aria-label="唤出看板娘">✨ 看板娘</button>
+  <button type="button" class="l2d-wake" id="l2d-wake" title="唤出看板娘" aria-label="唤出看板娘">看板</button>
   
 
   <!-- 回到顶部 -->
@@ -1180,8 +1178,6 @@
     };
   </script>
   <script src="/js/main.js" defer></script>
-  
-    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   
 </body>
 </html>

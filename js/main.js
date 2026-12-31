@@ -104,39 +104,39 @@
     ambientParticles = [];
     var i;
     if (mode === 'dark') {
-      var snowCount = Math.min(44, Math.max(22, Math.floor(w / 34)));
+      var snowCount = Math.min(30, Math.max(18, Math.floor(w / 48)));
       for (i = 0; i < snowCount; i++) {
         ambientParticles.push({
           kind: 'snow',
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 2.2 + 1.1,
-          vy: Math.random() * 0.58 + 0.28,
-          vx: (Math.random() - 0.5) * 0.34,
+          r: Math.random() * 2.1 + 1.1,
+          vy: Math.random() * 0.54 + 0.26,
+          vx: (Math.random() - 0.5) * 0.32,
           phase: Math.random() * Math.PI * 2,
           alpha: Math.random() * 0.42 + 0.36
         });
       }
     } else {
-      // 日间：台场海风中的轻盈蔷薇花瓣 + 少量晴空暖光浮尘
-      var petalCount = Math.min(24, Math.max(12, Math.floor(w / 62)));
+      // 日间：台场海风中的轻盈蔷薇花瓣 + 少量晴空暖光浮尘（控量低耗）
+      var petalCount = Math.min(16, Math.max(9, Math.floor(w / 92)));
       for (i = 0; i < petalCount; i++) {
         ambientParticles.push({
           kind: 'petal',
           x: Math.random() * w,
           y: Math.random() * h,
-          size: Math.random() * 4.2 + 4.4,
-          vx: Math.random() * 0.48 + 0.32,
-          vy: Math.random() * 0.42 + 0.26,
+          size: Math.random() * 4.0 + 4.2,
+          vx: Math.random() * 0.46 + 0.3,
+          vy: Math.random() * 0.4 + 0.24,
           rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.028,
+          vrot: (Math.random() - 0.5) * 0.026,
           tilt: Math.random() * Math.PI * 2,
-          vtilt: Math.random() * 0.032 + 0.016,
+          vtilt: Math.random() * 0.03 + 0.015,
           color: petalPalette[i % petalPalette.length],
-          alpha: Math.random() * 0.26 + 0.34
+          alpha: Math.random() * 0.24 + 0.34
         });
       }
-      var moteCount = Math.min(10, Math.max(6, Math.floor(w / 160)));
+      var moteCount = Math.min(6, Math.max(4, Math.floor(w / 240)));
       for (i = 0; i < moteCount; i++) {
         ambientParticles.push({
           kind: 'mote',
@@ -157,8 +157,8 @@
       ambientRaf = null;
       return;
     }
-    // 约 40fps 轻节流，视觉流畅同时大幅降低低配设备 CPU 占用
-    if (ambientLastTs && ts - ambientLastTs < 24) {
+    // 约 30fps 轻节流，首屏稳定后再启动，降低持续 CPU/GPU 占用
+    if (ambientLastTs && ts - ambientLastTs < 32) {
       ambientRaf = requestAnimationFrame(drawAmbientFrame);
       return;
     }
@@ -267,8 +267,26 @@
     }
   });
 
+  // 延迟至首屏完成绘制后再启动轻氛围 Canvas，避免入站阶段与核心渲染抢占主线程
+  function scheduleAfterLoad(fn, delayMs) {
+    function kickoff() {
+      setTimeout(function () {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(fn, { timeout: 1200 });
+        } else {
+          fn();
+        }
+      }, delayMs || 0);
+    }
+    if (document.readyState === 'complete') {
+      kickoff();
+    } else {
+      window.addEventListener('load', kickoff, { once: true });
+    }
+  }
+
   if (!reduceMotion && ambientCanvas) {
-    startAmbient();
+    scheduleAfterLoad(startAmbient, 650);
   }
 
   /* ==================== 4. 阅读进度条 & 回到顶部 ==================== */
@@ -918,9 +936,11 @@
   } catch (e) {}
 
   if (nijiDock && window.innerWidth > 1080) {
-    // 进入页面同步加载上下两位伴读，上方角色送出开场随机台词
-    renderNijiSlot(0, nijiSlots[0].idx, true);
-    renderNijiSlot(1, nijiSlots[1].idx, false);
+    // 待首屏主体排版绘制后再挂载左右伴读立绘，确保正文秒出
+    scheduleAfterLoad(function () {
+      renderNijiSlot(0, nijiSlots[0].idx, true);
+      renderNijiSlot(1, nijiSlots[1].idx, false);
+    }, 80);
 
     nijiSlots.forEach(function (slot, slotIndex) {
       if (!slot.btn) return;
@@ -1064,17 +1084,12 @@
       btn.className = 'niji-emblem side-' + pt.side;
       btn.style.left = Math.round(pt.x) + 'px';
       btn.style.top = Math.round(pt.y) + 'px';
-      btn.style.setProperty('--emblem-rot', (((specIdx * 7) % 15) - 7) + 'deg');
-      btn.style.setProperty('--emblem-dur', (6.4 + (specIdx % 4) * 0.7).toFixed(1) + 's');
-      btn.style.setProperty('--emblem-delay', (-(specIdx * 0.9)).toFixed(1) + 's');
+      btn.style.setProperty('--emblem-rot', (((specIdx * 7) % 13) - 6) + 'deg');
       btn.setAttribute('aria-label', spec.label);
       btn.innerHTML = '<img src="/img/niji/c' + spec.id + 'mark.png" alt="' + spec.label + '" width="34" height="34" loading="lazy" decoding="async"><span class="niji-emblem-tip">' + spec.label + '</span>';
 
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
-        btn.classList.remove('is-popped');
-        void btn.offsetWidth;
-        btn.classList.add('is-popped');
         summonNijiMember(spec.idx);
       });
       frag.appendChild(btn);
@@ -1083,59 +1098,14 @@
     emblemsLayer.appendChild(frag);
   }
 
-  renderMarginEmblems();
+  scheduleAfterLoad(renderMarginEmblems, 160);
   var emblemResizeTimer = null;
   window.addEventListener('resize', function () {
     if (emblemResizeTimer) clearTimeout(emblemResizeTimer);
     emblemResizeTimer = setTimeout(renderMarginEmblems, 220);
   }, { passive: true });
 
-  /* ==================== 10. 前端高级感微交互（微光跟随 / 沉浸阅读 / 进场浮现 / 轻点星芒） ==================== */
-  // 10.1 文章卡片极光微光光标跟随（rAF 节流，纯 CSS 变量，零重排）
-  var sheenCards = document.querySelectorAll('.post-card');
-  if (sheenCards.length && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-    Array.prototype.forEach.call(sheenCards, function (card) {
-      var rafId = null;
-      var lastEvt = null;
-      card.addEventListener('pointermove', function (e) {
-        lastEvt = e;
-        if (rafId) return;
-        rafId = requestAnimationFrame(function () {
-          rafId = null;
-          if (!lastEvt) return;
-          var rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (lastEvt.clientX - rect.left).toFixed(1) + 'px');
-          card.style.setProperty('--my', (lastEvt.clientY - rect.top).toFixed(1) + 'px');
-        });
-      }, { passive: true });
-    });
-  }
-
-  // 10.2 首屏外文章卡片温和上浮显现（仅作用于视口下方卡片，零首屏延迟）
-  if (sheenCards.length && 'IntersectionObserver' in window && !reduceMotion) {
-    var vh = window.innerHeight || 900;
-    var pendingCards = [];
-    Array.prototype.forEach.call(sheenCards, function (card) {
-      if (card.getBoundingClientRect().top > vh * 0.96) {
-        card.classList.add('is-reveal-pending');
-        pendingCards.push(card);
-      }
-    });
-    if (pendingCards.length) {
-      var revealObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('is-reveal-pending');
-            entry.target.classList.add('is-revealed');
-            revealObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
-      pendingCards.forEach(function (c) { revealObs.observe(c); });
-    }
-  }
-
-  // 10.3 文章页「专注阅读」沉浸模式切换
+  /* ==================== 10. 文章页「专注阅读」沉浸模式 ==================== */
   var focusModeBtn = document.getElementById('focus-mode-btn');
   function setFocusMode(active) {
     document.body.classList.toggle('reading-focus', active);
@@ -1154,25 +1124,5 @@
         setFocusMode(false);
       }
     });
-  }
-
-  // 10.4 轻点星芒微交互（纯 CSS 动画，0.48s 自动清理）
-  var sparkleColors = ['#009bbf', '#e7c63a', '#ed7d95', '#f59e0b', '#78b85e'];
-  if (!reduceMotion) {
-    document.addEventListener('click', function (e) {
-      var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (window.getSelection && String(window.getSelection()).length > 0) return;
-      var el = document.createElement('span');
-      el.className = 'click-sparkle';
-      el.style.left = e.clientX + 'px';
-      el.style.top = e.clientY + 'px';
-      el.style.setProperty('--sparkle-color', sparkleColors[Math.floor(Math.random() * sparkleColors.length)]);
-      el.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 20.5l-2.2-7.3-7.3-2.2 7.3-2.2z"/></svg>';
-      document.body.appendChild(el);
-      setTimeout(function () {
-        if (el.parentNode) el.parentNode.removeChild(el);
-      }, 480);
-    }, { passive: true });
   }
 })();

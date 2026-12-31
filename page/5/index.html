@@ -8,6 +8,7 @@
   <meta name="description" content="百啭无人能解，因风飞过蔷薇。">
   <meta name="author" content="M0rsyu">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" as="image" href="/img/tozai-avatar.jpg">
   <link rel="stylesheet" href="/css/style.css">
   <script>
     (function () {
@@ -83,8 +84,13 @@
         </button>
       
       <button type="button" class="icon-btn theme-toggle" id="theme-toggle" title="切换晴空 / 冬夜初雪模式" aria-label="切换色彩模式">
-        <span class="theme-icon-sun" aria-hidden="true">☀</span>
-        <span class="theme-icon-moon" aria-hidden="true">❄</span>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
       </button>
       <button type="button" class="icon-btn nav-toggle" id="nav-toggle" title="展开菜单" aria-label="展开菜单" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -126,26 +132,11 @@
       
       <div class="profile-links">
         
-          <a class="social-pill" href="https://github.com/Minalinkasum" target=&#34;_blank&#34; rel=&#34;noopener&#34;>
-            
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.15-.02-2.09-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            
-            <span>GitHub</span>
-          </a>
+          <a class="social-pill" href="https://github.com/Minalinkasum" target=&#34;_blank&#34; rel=&#34;noopener&#34;>GitHub</a>
         
-          <a class="social-pill" href="mailto:karisar53h@gmail.com" >
-            
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-            
-            <span>E-Mail</span>
-          </a>
+          <a class="social-pill" href="mailto:karisar53h@gmail.com" >E-Mail</a>
         
-          <a class="social-pill" href="/cv/" >
-            
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-            
-            <span>Resume</span>
-          </a>
+          <a class="social-pill" href="/cv/" >Resume</a>
         
       </div>
       
@@ -210,10 +201,6 @@
             中国现代文学三十年提纲。
           </div>
         
-
-        <a class="read-more-link" href="/2024/05/01/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E5%BD%93%E4%BB%A3%E6%96%87%E5%AD%A6%E5%8F%B2%E7%AC%94%E8%AE%B0/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -245,10 +232,6 @@
             一篇不像同人文的同人文。
           </div>
         
-
-        <a class="read-more-link" href="/2024/04/26/%E3%80%8A%E8%AF%97%E8%B6%85%E7%BB%8A%E3%80%8B%E7%9A%84%E5%A4%8D%E6%B4%BB/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -280,10 +263,6 @@
             这是世界文学史课程的第二次pre。
           </div>
         
-
-        <a class="read-more-link" href="/2024/04/16/%E6%81%BA%E6%92%92%E3%80%8A%E9%AB%98%E5%8D%A2%E6%88%98%E8%AE%B0%E3%80%8B%E5%8F%8A%E5%85%B6%E5%8F%99%E4%BA%8B%E7%89%B9%E8%89%B2/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -315,10 +294,6 @@
             世界文学史（西方文学史）课程记录。
           </div>
         
-
-        <a class="read-more-link" href="/2024/04/09/%E4%B8%96%E7%95%8C%E6%96%87%E5%AD%A6%E5%8F%B2%E7%AC%94%E8%AE%B0/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -350,10 +325,6 @@
             文学理论课上讲过的诗词自动生成对现代文学的影响，是个有意思的主题。
           </div>
         
-
-        <a class="read-more-link" href="/2024/03/14/%E5%8F%A4%E8%AF%97%E8%AF%8D%E8%87%AA%E5%8A%A8%E7%94%9F%E6%88%90/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -385,10 +356,6 @@
             这篇东西是世界文学史pre的一部分。发出来的目的是供自己以后批判，以及反思自己厮混的大一。但愿。
           </div>
         
-
-        <a class="read-more-link" href="/2024/03/08/%E4%BB%8E%E3%80%8A%E8%B7%AF%E5%BE%97%E8%AE%B0%E3%80%8B%E7%9C%8B%E3%80%8A%E6%97%A7%E7%BA%A6%E3%80%8B%E5%8F%99%E4%BA%8B%E8%89%BA%E6%9C%AF/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -420,10 +387,6 @@
             寒假与同学口嗨的产物。
           </div>
         
-
-        <a class="read-more-link" href="/2024/02/03/Mygo%E8%AE%BA%E8%8B%B1%E9%9B%84/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -455,10 +418,6 @@
             英语阅读材料。
           </div>
         
-
-        <a class="read-more-link" href="/2024/01/19/Reading-Materiels/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -490,10 +449,6 @@
             法语学习过程。
           </div>
         
-
-        <a class="read-more-link" href="/2024/01/03/%E6%B3%95%E8%AF%AD%E5%AD%A6%E4%B9%A0/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
       
@@ -525,10 +480,6 @@
             接上回。
           </div>
         
-
-        <a class="read-more-link" href="/2023/12/12/Python%E5%AD%A6%E4%B9%A0/">
-          阅读全文 <span aria-hidden="true">→</span>
-        </a>
       </article>
     
 
@@ -551,11 +502,6 @@
       <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
       <span class="dot">·</span>
       <span>Theme <strong>Kasumiland</strong></span>
-      
-        <span class="dot">·</span>
-        <span id="busuanzi_container_site_pv" class="busuanzi-stat">访问量 <span id="busuanzi_value_site_pv">--</span></span>
-        <span class="dot">·</span>
-        <span id="busuanzi_container_site_uv" class="busuanzi-stat">访客 <span id="busuanzi_value_site_uv">--</span></span>
       
     </div>
   </div>
@@ -604,22 +550,22 @@
       </div>
     </div>
   </div>
-  <button type="button" class="niji-wake" id="niji-wake" title="显示虹咲成员">🌈 虹咲</button>
+  <button type="button" class="niji-wake" id="niji-wake" title="显示虹咲成员">虹咲</button>
 
   <!-- 原创超轻量「中须霞 × 课桌」右下角看板娘 -->
   
   <div class="l2d-enhance" id="l2d-enhance" aria-live="polite">
     <div class="l2d-bubble" id="l2d-bubble"></div>
     <div class="l2d-tools" id="l2d-tools">
-      <button type="button" class="l2d-btn" id="l2d-say" title="听一句台词" aria-label="听一句台词">💬</button>
-      <button type="button" class="l2d-btn" id="l2d-theme" title="切换晴空/初雪模式" aria-label="切换昼夜模式">🌓</button>
-      <button type="button" class="l2d-btn" id="l2d-hide" title="收起看板娘" aria-label="收起看板娘">✕</button>
+      <button type="button" class="l2d-btn l2d-btn-text" id="l2d-say" title="听一句台词" aria-label="听一句台词">台词</button>
+      <button type="button" class="l2d-btn l2d-btn-text" id="l2d-theme" title="切换晴空/初雪模式" aria-label="切换昼夜模式">昼夜</button>
+      <button type="button" class="l2d-btn" id="l2d-hide" title="收起看板娘" aria-label="收起看板娘">×</button>
     </div>
-    <button type="button" class="kasumi-desk-btn" id="kasumi-desk-btn" title="点一点中须霞切换表情♪" aria-label="与中须霞互动">
+    <button type="button" class="kasumi-desk-btn" id="kasumi-desk-btn" title="点击切换中须霞表情" aria-label="与中须霞互动">
       <img class="kasumi-desk-img" id="kasumi-desk-img" src="/img/kasumi-desk.png" alt="中须霞课桌看板娘" width="156" height="201" decoding="async">
     </button>
   </div>
-  <button type="button" class="l2d-wake" id="l2d-wake" title="唤出看板娘" aria-label="唤出看板娘">✨ 看板娘</button>
+  <button type="button" class="l2d-wake" id="l2d-wake" title="唤出看板娘" aria-label="唤出看板娘">看板</button>
   
 
   <!-- 回到顶部 -->
@@ -632,8 +578,6 @@
     };
   </script>
   <script src="/js/main.js" defer></script>
-  
-    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   
 </body>
 </html>

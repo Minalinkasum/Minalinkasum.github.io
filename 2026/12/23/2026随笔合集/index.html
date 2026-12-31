@@ -8,6 +8,7 @@
   <meta name="description" content="百啭无人能解，因风飞过蔷薇。">
   <meta name="author" content="M0rsyu">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" as="image" href="/img/tozai-avatar.jpg">
   <link rel="stylesheet" href="/css/style.css">
   <script>
     (function () {
@@ -85,8 +86,13 @@
         </button>
       
       <button type="button" class="icon-btn theme-toggle" id="theme-toggle" title="切换晴空 / 冬夜初雪模式" aria-label="切换色彩模式">
-        <span class="theme-icon-sun" aria-hidden="true">☀</span>
-        <span class="theme-icon-moon" aria-hidden="true">❄</span>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
       </button>
       <button type="button" class="icon-btn nav-toggle" id="nav-toggle" title="展开菜单" aria-label="展开菜单" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -129,9 +135,6 @@
           <span class="meta-sep">·</span>
           <span>预计阅读 53 mins.</span>
         
-        
-          <span class="meta-sep">·</span>
-          <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv">--</span></span>
         
         <button type="button" class="focus-mode-btn" id="focus-mode-btn" title="隐藏侧栏与装饰挂件，沉浸阅读正文" aria-pressed="false">专注阅读</button>
       </div>
@@ -230,9 +233,9 @@
 
     <nav class="post-nav" aria-label="前后文章">
       
-        <a class="post-nav-item prev" href="/2026/12/28/%E6%9C%AC%E7%A7%91%E6%AF%95%E4%B8%9A%E8%AE%BA%E6%96%87/">
+        <a class="post-nav-item prev" href="/2026/12/29/2026%EF%BC%8C%E6%AD%A3%E4%B9%89%E5%BF%85%E8%83%9C/">
           <span class="post-nav-label">← 较新一篇</span>
-          <span class="post-nav-title">本科毕业论文：乡下人进城后会怎样？——百年中国城乡变迁史中的《宝水》</span>
+          <span class="post-nav-title">2026，正义必胜</span>
         </a>
       
       
@@ -256,11 +259,6 @@
       <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
       <span class="dot">·</span>
       <span>Theme <strong>Kasumiland</strong></span>
-      
-        <span class="dot">·</span>
-        <span id="busuanzi_container_site_pv" class="busuanzi-stat">访问量 <span id="busuanzi_value_site_pv">--</span></span>
-        <span class="dot">·</span>
-        <span id="busuanzi_container_site_uv" class="busuanzi-stat">访客 <span id="busuanzi_value_site_uv">--</span></span>
       
     </div>
   </div>
@@ -309,22 +307,22 @@
       </div>
     </div>
   </div>
-  <button type="button" class="niji-wake" id="niji-wake" title="显示虹咲成员">🌈 虹咲</button>
+  <button type="button" class="niji-wake" id="niji-wake" title="显示虹咲成员">虹咲</button>
 
   <!-- 原创超轻量「中须霞 × 课桌」右下角看板娘 -->
   
   <div class="l2d-enhance" id="l2d-enhance" aria-live="polite">
     <div class="l2d-bubble" id="l2d-bubble"></div>
     <div class="l2d-tools" id="l2d-tools">
-      <button type="button" class="l2d-btn" id="l2d-say" title="听一句台词" aria-label="听一句台词">💬</button>
-      <button type="button" class="l2d-btn" id="l2d-theme" title="切换晴空/初雪模式" aria-label="切换昼夜模式">🌓</button>
-      <button type="button" class="l2d-btn" id="l2d-hide" title="收起看板娘" aria-label="收起看板娘">✕</button>
+      <button type="button" class="l2d-btn l2d-btn-text" id="l2d-say" title="听一句台词" aria-label="听一句台词">台词</button>
+      <button type="button" class="l2d-btn l2d-btn-text" id="l2d-theme" title="切换晴空/初雪模式" aria-label="切换昼夜模式">昼夜</button>
+      <button type="button" class="l2d-btn" id="l2d-hide" title="收起看板娘" aria-label="收起看板娘">×</button>
     </div>
-    <button type="button" class="kasumi-desk-btn" id="kasumi-desk-btn" title="点一点中须霞切换表情♪" aria-label="与中须霞互动">
+    <button type="button" class="kasumi-desk-btn" id="kasumi-desk-btn" title="点击切换中须霞表情" aria-label="与中须霞互动">
       <img class="kasumi-desk-img" id="kasumi-desk-img" src="/img/kasumi-desk.png" alt="中须霞课桌看板娘" width="156" height="201" decoding="async">
     </button>
   </div>
-  <button type="button" class="l2d-wake" id="l2d-wake" title="唤出看板娘" aria-label="唤出看板娘">✨ 看板娘</button>
+  <button type="button" class="l2d-wake" id="l2d-wake" title="唤出看板娘" aria-label="唤出看板娘">看板</button>
   
 
   <!-- 回到顶部 -->
@@ -337,8 +335,6 @@
     };
   </script>
   <script src="/js/main.js" defer></script>
-  
-    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   
 </body>
 </html>
