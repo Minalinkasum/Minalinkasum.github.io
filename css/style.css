@@ -1417,6 +1417,7 @@ body.l2d-hidden .l2d-enhance * {
   width: auto;
   padding: 0 8px;
   font-size: 0.72rem;
+  white-space: nowrap;
 }
 
 .l2d-btn:hover {
